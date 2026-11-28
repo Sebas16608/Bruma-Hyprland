@@ -1,0 +1,10 @@
+[Unit]
+Description=Bruma presentation idle inhibitor
+PartOf=graphical-session.target
+After=graphical-session.target
+ConditionEnvironment=XDG_CURRENT_DESKTOP=Hyprland
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/systemd-inhibit --what=idle --who=Bruma --why=Presentacion --mode=block /usr/bin/sleep infinity
+Slice=background-graphical.slice

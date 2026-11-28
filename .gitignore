@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.state/
+backups/
+reports/
+config/bruma/wallpapers/importados/
+*.log

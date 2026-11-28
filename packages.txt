@@ -1,0 +1,14 @@
+waybar
+fuzzel
+mako
+hyprlock
+hypridle
+slurp
+pavucontrol
+blueman
+NetworkManager-tui
+hyprpaper
+spectacle
+fontawesome-6-free-fonts
+fontawesome-6-brands-fonts
+playerctl

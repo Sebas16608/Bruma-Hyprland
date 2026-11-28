@@ -1,0 +1,146 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 24,
+  "spacing": 2,
+  "exclusive": true,
+  "fixed-center": true,
+  "modules-left": [
+    "custom/launcher",
+    "custom/shortcuts",
+    "custom/workspace",
+    "custom/wallpapers"
+  ],
+  "modules-center": [
+    "clock"
+  ],
+  "modules-right": [
+    "custom/displays",
+    "custom/screenshot",
+    "custom/dnd",
+    "custom/presentation",
+    "network",
+    "bluetooth",
+    "wireplumber",
+    "backlight",
+    "battery",
+    "tray",
+    "custom/session"
+  ],
+  "custom/launcher": {
+    "format": "",
+    "tooltip-format": "Aplicaciones · Super+Espacio",
+    "on-click": "$HOME/.config/bruma/bin/desktop launcher"
+  },
+  "clock": {
+    "format": "{:%a %d  ·  %H:%M}",
+    "tooltip-format": "{:%A %d de %B de %Y}",
+    "on-click": "$HOME/.config/bruma/bin/desktop panel clock"
+  },
+  "custom/dnd": {
+    "exec": "$HOME/.config/bruma/bin/desktop dnd-status",
+    "return-type": "json",
+    "interval": 3,
+    "on-click": "$HOME/.config/bruma/bin/desktop panel dnd"
+  },
+  "network": {
+    "format-wifi": "",
+    "format-ethernet": "",
+    "format-disconnected": "",
+    "tooltip-format": "{ifname}: {ipaddr}",
+    "tooltip-format-wifi": "{essid} · {signalStrength}% · {ipaddr}",
+    "on-click": "$HOME/.config/bruma/bin/desktop panel wifi",
+    "on-click-right": "$HOME/.config/bruma/bin/desktop panel wifi"
+  },
+  "bluetooth": {
+    "format": "",
+    "format-disabled": "",
+    "format-connected": " {num_connections}",
+    "tooltip-format": "{status}",
+    "on-click": "$HOME/.config/bruma/bin/desktop panel bluetooth"
+  },
+  "wireplumber": {
+    "format": "{icon} {volume}%",
+    "format-muted": "",
+    "on-click": "$HOME/.config/bruma/bin/desktop panel audio",
+    "on-click-right": "$HOME/.config/bruma/bin/desktop panel audio",
+    "scroll-step": 5,
+    "max-volume": 100,
+    "format-icons": [
+      "",
+      "",
+      ""
+    ],
+    "tooltip-format": "Volumen: {volume}%"
+  },
+  "backlight": {
+    "format": "",
+    "on-scroll-up": "brightnessctl -e4 -n2 set 5%+",
+    "on-scroll-down": "brightnessctl -e4 -n2 set 5%-",
+    "tooltip-format": "Brillo: {percent}%",
+    "on-click": "$HOME/.config/bruma/bin/desktop panel brightness"
+  },
+  "battery": {
+    "format": "{icon} {capacity}%",
+    "format-charging": " {capacity}%",
+    "format-full": "",
+    "states": {
+      "warning": 25,
+      "critical": 10
+    },
+    "format-icons": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "tooltip-format": "{capacity}% · {timeTo}",
+    "on-click": "$HOME/.config/bruma/bin/desktop panel battery"
+  },
+  "tray": {
+    "icon-size": 13,
+    "spacing": 6
+  },
+  "margin-top": 6,
+  "margin-left": 8,
+  "margin-right": 8,
+  "margin-bottom": 0,
+  "custom/screenshot": {
+    "format": "",
+    "tooltip-format": "Captura de región · Spectacle",
+    "on-click": "$HOME/.config/bruma/bin/desktop panel screenshot"
+  },
+  "custom/session": {
+    "format": "",
+    "tooltip-format": "Bloquear, suspender o cerrar sesión",
+    "on-click": "$HOME/.config/bruma/bin/desktop panel session"
+  },
+  "custom/displays": {
+    "format": "",
+    "tooltip-format": "Ajustes de pantalla · Super+M",
+    "on-click": "$HOME/.config/bruma/bin/desktop panel screens"
+  },
+  "custom/shortcuts": {
+    "format": "",
+    "tooltip-format": "Atajos de teclado · Super+F1",
+    "on-click": "$HOME/.config/bruma/bin/desktop panel shortcuts"
+  },
+  "custom/wallpapers": {
+    "format": "",
+    "tooltip-format": "Fondos de pantalla · añadir o cambiar",
+    "on-click": "$HOME/.config/bruma/bin/desktop panel wallpapers"
+  },
+  "custom/workspace": {
+    "exec": "python3 $HOME/.config/bruma/bin/workspace-status.py",
+    "return-type": "json",
+    "restart-interval": 2,
+    "on-click": "$HOME/.config/bruma/bin/desktop panel workspaces"
+  },
+  "custom/presentation": {
+    "exec": "python3 $HOME/.config/bruma/bin/panel_menus.py presentation-status",
+    "return-type": "json",
+    "interval": 3,
+    "on-click": "$HOME/.config/bruma/bin/desktop panel presentation"
+  }
+}

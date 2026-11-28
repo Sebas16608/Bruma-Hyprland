@@ -1,0 +1,15 @@
+[Unit]
+Description=Bruma wallpaper (Hyprland UWSM)
+PartOf=graphical-session.target
+After=graphical-session.target
+ConditionEnvironment=XDG_CURRENT_DESKTOP=Hyprland
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/python3 %h/.config/bruma/bin/wallpaper-daemon.py
+Restart=on-failure
+RestartSec=2
+Slice=background-graphical.slice
+
+[Install]
+WantedBy=graphical-session.target

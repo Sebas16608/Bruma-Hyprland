@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+set -euo pipefail
+case "${1:-help}" in
+ panel) shift; exec uwsm app -- python3 "$(dirname "$0")/panel_menus.py" "$@" ;;
+ launcher) exec uwsm app -- python3 "$(dirname "$0")/launcher.py" ;;
+ wifi) exec uwsm app -- kcmshell6 kcm_mobile_wifi ;;
+ network-settings) exec uwsm app -- kcmshell6 kcm_networkmanagement ;;
+ bluetooth) exec uwsm app -- kcmshell6 kcm_bluetooth ;;
+ audio) exec uwsm app -- kcmshell6 kcm_pulseaudio ;;
+ wallpapers) exec uwsm app -- python3 "$(dirname "$0")/panels.py" wallpapers ;;
+ browser)
+   entry=$(xdg-settings get default-web-browser)
+   [[ "$entry" == *.desktop ]] || { printf 'No hay navegador predeterminado configurado\n' >&2; exit 1; }
+   exec uwsm app -- "$entry" ;;
+ lock) systemctl --user start bruma-lock.service ;;
+ dnd) makoctl mode -t do-not-disturb ;;
+ dnd-status)
+   if makoctl mode | grep -qx do-not-disturb; then
+     printf '%s\n' '{"text":"\uf1f6","class":"active","tooltip":"No molestar activo"}'
+   else printf '%s\n' '{"text":"\uf0f3","tooltip":"Notificaciones activas"}'; fi ;;
+ menu) exec uwsm app -- python3 "$(dirname "$0")/panel_menus.py" session ;;
+ monitors) exec uwsm app -- python3 "$(dirname "$0")/displays.py" ;;
+ profiles)
+   choice=$(printf 'Extendido 720p\nSolo laptop\nDuplicar 720p\n' | fuzzel --dmenu --prompt='Pantallas  ') || exit 0
+   exec python3 "$(dirname "$0")/monitors.py" "$choice" ;;
+ shot)
+   umask 077
+   folder="$(xdg-user-dir PICTURES)/Capturas"
+   mkdir -p "$folder"
+   file=$(mktemp --suffix=.png "$folder/Captura-$(date +%Y%m%d-%H%M%S)-XXXXXX")
+   trap 'rm -f "$file"' EXIT
+   case "${2:-region}" in
+    region) region=$(slurp) || exit 0; grim -g "$region" "$file" ;;
+    screen) output=$(hyprctl -j monitors | jq -r '.[] | select(.focused) | .name'); grim -o "$output" "$file" ;;
+    window)
+     region=$(hyprctl -j activewindow | jq -er 'select(.mapped == true) | "\(.at[0]),\(.at[1]) \(.size[0])x\(.size[1])"') || exit 0
+     grim -g "$region" "$file" ;;
+    *) exit 2 ;;
+   esac
+   wl-copy --type image/png < "$file"
+   trap - EXIT
+   # Spectacle 6.8 requiere KWin para captura nativa en Wayland.
+   # Hyprland captura; Spectacle abre la imagen para anotar, copiar y guardar.
+   exec uwsm app -- spectacle --new-instance --edit-existing "$file" ;;
+ help) exec uwsm app -- python3 "$(dirname "$0")/panels.py" shortcuts ;;
+ *) printf 'Acción desconocida\n' >&2; exit 2 ;;
+esac

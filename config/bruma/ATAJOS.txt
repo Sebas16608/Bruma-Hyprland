@@ -1,0 +1,53 @@
+BRUMA · SUPER = tecla Windows
+
+Super + Enter             Terminal
+Super + Espacio           Aplicaciones
+Super + E                 Archivos (Dolphin)
+Super + B                 Navegador predeterminado
+Super + Q                 Cerrar ventana
+Super + F                 Pantalla completa
+Super + V                 Flotante / mosaico
+Super + X (mantener)       Redimensionar con el ratón o touchpad
+Super + Ctrl + flechas    Ajustar tamaño en pasos de 30 px (mantener para repetir)
+Super + Ctrl + Enter      Flotante, centrada, 75% del monitor
+Super + Ctrl + F          Maximizar conservando la barra
+Super + P                 Pseudomosaico
+Super + J                 Cambiar división
+Super + flechas           Enfocar ventana
+Super + Shift + flechas   Mover ventana
+Super + 1…9 / 0           Escritorios 1…10
+Super + Shift + 1…9 / 0   Enviar ventana al escritorio
+Super + S                 Mostrar bloc temporal
+Super + Shift + S         Enviar ventana al bloc
+Super + arrastrar         Mover (izquierdo) / tamaño (derecho)
+Super + Tab                 Enfocar siguiente monitor
+Super + Shift + Tab         Enviar al siguiente monitor
+Super + M                 Ajustes gráficos de pantalla
+Super + L                 Bloquear
+Super + Escape            Bloquear / suspender / cerrar sesión
+Super + N                 No molestar
+Super + Shift + N         Restaurar última notificación
+Super + Shift + R         Recargar configuración (restablece monitores)
+Super + F1                 Ventana de atajos con búsqueda
+Print                     Captura de región → editor Spectacle
+Shift + Print             Captura de monitor activo → editor Spectacle
+Super + Print             Captura de ventana activa → editor Spectacle
+3 dedos horizontal        Cambiar escritorio
+Teclas multimedia         Volumen, micrófono, brillo y reproducción
+Fn + tecla multimedia     Pausa, siguiente y anterior (según teclado)
+Super + Alt + Espacio     Reproducir/pausar el reproductor MPRIS disponible
+YouTube: Espacio          Pausa con el reproductor enfocado; K también pausa
+
+Barra: campana activa no molestar; ojo activa modo presentación.
+Cámara captura región; botón de encendido abre menú de sesión.
+El modo presentación evita bloqueo por inactividad: desactívalo al terminar.
+No impide el bloqueo manual ni al suspender.
+Todos los botones propios del panel abren menús flotantes.
+Red: redes Wi-Fi. Bluetooth: dispositivos. Volumen: niveles y salida.
+Batería: carga, salud y acciones. Reloj: calendario. Brillo: niveles.
+Teclado: atajos. A su lado está el número del escritorio activo.
+Imagen: fondos; la galería sigue dentro del menú.
+Las opciones avanzadas KDE están dentro de cada menú.
+Rueda sobre volumen/brillo: ajustar. Clic derecho volumen: silenciar.
+Capturas: Imágenes/Capturas y portapapeles, sin historial persistente.
+Bloqueo tras 10 min; pantallas apagadas tras 11 min; sin suspensión automática.

@@ -1,0 +1,2 @@
+-- Ajustes personales opcionales. No se necesita editar nada para comenzar.
+-- Ejemplo: hl.config({ input = { kb_layout = "latam" } })

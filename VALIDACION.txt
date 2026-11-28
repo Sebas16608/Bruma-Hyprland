@@ -1,0 +1,207 @@
+VALIDACIÓN · 28 de noviembre de 2026
+
+INSTALADO
+Fedora 44, Hyprland 0.57.2 y UWSM 0.27.2.
+Paquetes verificados tras finalizar DNF: waybar 0.15.0, fuzzel 1.14.0,
+mako 1.11.0, hyprlock 0.9.7, hypridle 0.1.8, slurp 1.5.0,
+blueman 2.4.6 y NetworkManager-tui 1.56.1.
+
+Configuración copiada a /home/sebastian/.config y cotejada byte por byte.
+Cuatro servicios habilitados mediante enlaces en graphical-session.target.wants:
+bruma-waybar, bruma-mako, bruma-idle y bruma-polkit.
+bruma-lock queda bajo demanda. No se arrancaron servicios en KDE.
+Al iniciar Hyprland, daemon-reload carga las unidades antes de uwsm finalize.
+
+RESPALDO Y REGISTRO
+/home/sebastian/.local/state/bruma/backup-20261128-094921-410064
+Los destinos no existían: el manifiesto registra los archivos nuevos para
+retirarlos al restaurar. El mecanismo de respaldo de originales fue probado
+por separado con archivos y enlaces simbólicos en directorios temporales.
+
+CORRECTO
+- Hyprland --verify-config sobre los archivos ya instalados: “config ok”.
+  La restricción de sockets del sandbox genera un aviso IPC, sin error Lua.
+- fuzzel --check-config: código 0.
+- hypridle cargó ambas reglas, sin errores de configuración, con un nombre de
+  display deliberadamente inexistente para no activar inactividad en KDE.
+- hyprlock instalado con /etc/pam.d/hyprlock presente.
+- Bash: bash -n; Python: ast.parse; Waybar: JSON válido.
+- Instalación/respaldo/reversión probados en directorios temporales.
+- Habilitación y reversión offline de los cuatro servicios probadas.
+- Restauración rechaza archivos editados y directorios enlazados.
+
+PENDIENTE DE SESIÓN REAL
+- El sandbox impide el bus de systemd/DBus y conexiones Wayland.
+  systemd-analyze --user verify no pudo completarse aquí.
+- Arranque y aspecto de Waybar, mako y hyprlock; bloqueo/PAM y DPMS;
+  suspensión/reanudación, reconexión y perfiles de monitores.
+- Compartir pantalla/ventana en una reunión y volver a iniciar KDE.
+No se afirma haber completado estas pruebas gráficas.
+
+PRIMER INICIO
+Guardar trabajo, cerrar KDE y elegir “Hyprland (uwsm-managed)” en SDDM.
+Super+F1 abre los atajos. Comprobar:
+  hyprctl configerrors
+  systemctl --user --failed
+  systemctl --user status bruma-waybar bruma-mako bruma-idle bruma-polkit
+
+KDE, SDDM, VPN, SSH y preferencias de desarrollo no se modificaron.
+
+ACTUALIZACIÓN: ENFOQUE Y FONDO
+follow_mouse cambiado de 0 a 1 y desplegado con respaldo:
+/home/sebastian/.local/state/bruma/backup-20261128-100030-163802
+El validador de Hyprland acepta la configuración actualizada.
+La conexión IPC al compositor está bloqueada en el sandbox, por lo que no
+se pudo ejecutar aquí la recarga de la sesión.
+Se prepararon hyprpaper.conf y bruma-wallpaper.service para el fondo nocturno
+de Fedora 44. El usuario autorizó la instalación adicional de Hyprpaper.
+La activación está pendiente de ejecutar setup-wallpaper.sh en su terminal.
+El script instala faltantes, valida, respalda y aplica; arranca el servicio
+y recarga config-only sin restablecer el perfil de monitores.
+
+ACTUALIZACIÓN: BARRA FLOTANTE, TAMAÑOS Y SPECTACLE
+Desplegada con respaldo:
+/home/sebastian/.local/state/bruma/backup-20261128-100943-066893
+Hyprland --verify-config: config ok.
+CSS cargado sin errores mediante Gtk.CssProvider de GTK 3.
+JSON válido; bash -n correcto; pruebas de respaldo/reversión correctas.
+Spectacle 6.8.3 y Font Awesome 6 Free/Brands ya estaban instalados.
+No fue necesario instalar paquetes.
+Las capturas compatibles con Hyprland se abren con Spectacle --edit-existing;
+no se usa su backend KWin sobre Hyprland.
+Pendiente recarga y prueba visual de Waybar, ajustes de tamaño y capturas;
+el sandbox bloquea IPC de Hyprland y el bus de systemd de usuario.
+Comando para activar en terminal de Hyprland: bash apply-desktop-update.sh.
+
+ACTUALIZACIÓN: AJUSTES GRÁFICOS DE PANTALLAS
+Interfaz GTK 3, abierta con Super+M, con resolución, escala y posición.
+Usa los modos de hyprctl y revierte si no se confirma en 15 segundos.
+Prueba aislada correcta de modos, instantánea reversible, persistencia con
+respaldo y aceptación de reglas generadas por el validador de Hyprland.
+EDID verificado: VST6822 Demo; modos detallados 1920x1200 y 1366x768.
+No se forzó otra resolución: la elige y confirma el usuario en la interfaz.
+Pendiente prueba gráfica real; IPC/display bloqueados en el sandbox.
+
+ACTUALIZACIÓN: TERMINALES EN MOSAICO
+Evidencia: ~/.cache/kitty/main.json indicaba window-state=maximized.
+Configuración de Kitty: no recordar tamaño/posición; inicio normal.
+Reglas estáticas: terminales no modales en mosaico; peticiones de maximización
+de ventanas no modales se dejan a cargo del compositor.
+Validador Hyprland: config ok. Bash: sin errores. Prueba respaldo: correcta.
+Respaldo antes de aplicar:
+/home/sebastian/.local/state/bruma/backup-20261128-101857-976580
+Pendiente recarga de sesión mediante fix-terminal-layout.sh, pues IPC está
+bloqueado dentro del sandbox.
+
+RESTAURACIÓN TRAS PÉRDIDA DE CONTROLES
+Se revirtió íntegramente la última corrección de terminales usando el respaldo
+backup-20261128-101857-976580. Se retiró rules.lua y se restauraron el punto
+de entrada, bindings.lua y kitty.conf; también la fuente versionable.
+El validador acepta el estado anterior y el registro de Waybar confirma
+que Hyprland recargó después de la restauración.
+La anterior sección “Ventanas nuevas en mosaico” ya no describe el estado
+actual. fix-terminal-layout.sh ahora solo recarga la configuración restaurada.
+No se cerraron aplicaciones ni se reinició la sesión.
+
+CORRECCIÓN ACTUAL DE TERMINALES Y LANZADOR
+El registro de recuperación mostró que hyprland.lua no estaba disponible
+durante una recarga. El instalador usa ahora os.replace con un temporal
+completo y procesa el punto de entrada al final. La reversión restaura
+primero dependencias y no retira módulos todavía referenciados.
+Prueba del reemplazo atómico, orden y restauración: correcta.
+Kitty: remember_window_size=no y remember_window_position=no, comprobados
+con el parser nativo tanto en config/kitty como en config/bruma.
+No se reinstalaron las reglas globales retiradas.
+Lanzador: pruebas en 1440x900, 1280x720 y 800x600 aceptadas por Fuzzel.
+Laptop 1920x1080 conserva sus opciones de tamaño originales.
+Selección del monitor bajo el cursor: probada.
+Hyprland --verify-config: config ok.
+Pendiente prueba real de terminal y Super+Espacio por el usuario.
+
+PRUEBA REAL CONFIRMADA POR EL USUARIO
+Tras recargar, la terminal se acomoda y Super+Espacio se ve más grande
+y legible en el monitor pequeño. Ambos funcionan.
+
+ACTUALIZACIÓN: ATAJOS, KDE Y FONDOS ANIME
+Módulos instalados comprobados con kcmshell6 --list: kcm_mobile_wifi,
+kcm_networkmanagement, kcm_bluetooth y kcm_pulseaudio.
+Barra: botones de atajos y fondos; Wi-Fi/Bluetooth/audio enlazados a KDE.
+App GTK: buscador de atajos y colección con vista previa/importación.
+Fondos originales image_gen, PNG 1672x941 cada uno; decodificados con Pillow.
+Pruebas aisladas: importación sin sobreescritura, persistencia, copia previa
+y restauración al fallar el reinicio del servicio: correctas.
+CSS aceptado por GTK; Python analizado; Hyprland: config ok.
+La decodificación GdkPixbuf necesita el bus de la sesión para Glycin en Fedora;
+no se pudo validar su ventana gráfica dentro del sandbox.
+Respaldo de despliegue: backup-20261128-103802-357014.
+Pendiente prueba del usuario tras ejecutar refresh-desktop.sh.
+
+GALERÍA DE MINIATURAS
+Se sustituyó el selector por Gtk.FlowBox con selección única, miniaturas,
+columnas ajustables y botón permanente Añadir fondos.
+Python analizado sin errores y CSS aceptado por GTK.
+Aplicación desplegada con respaldo; colecciones y selección del usuario
+conservadas. Pendiente comprobación visual al volver a abrir la aplicación.
+El usuario confirmó funcionales atajos, ajustes KDE y galería anteriores.
+
+TRANSPARENCIA
+active_opacity=1.0 e inactive_opacity=0.94; Hyprland --verify-config: config ok.
+Cambio desplegado con respaldo y sustitución atómica.
+
+AJUSTE DE TRANSPARENCIA Y REVISIÓN DE ESPACIO
+inactive_opacity=0.90, active_opacity=1.0; configuración validada y respaldada.
+La configuración solo enlaza Super+Space; Espacio sin modificadores no
+está capturado. Pendiente identificar navegador/reproductor y efecto del foco.
+
+TECLAS MULTIMEDIA
+playerctl 2.4.1 ya instalado. Añadidos Play/Pause/Stop/Next/Prev y
+Super+Alt+Espacio, sin capturar la barra espaciadora normal.
+Hyprland --verify-config: config ok. Cambios respaldados.
+Pendiente prueba Fn+F7 y atajo alternativo en el teclado externo.
+
+COMPATIBILIDAD MULTIMEDIA AMPLIADA
+Configuración de dispositivos: SINO WEALTH Gaming KB con Consumer Control,
+teclado interno y keyd virtual. /etc/keyd/default.conf solo remapea un
+acorde de Meta+Shift+F23 a F11; no contiene remapeos multimedia.
+No se modificó keyd ni se añadieron paquetes.
+Teclas XF86 estándar: ignore_mods, dont_inhibit y locked habilitados.
+Hyprland --verify-config: config ok. Python analizado correctamente.
+Prueba gráfica de teclas disponible desde los atajos.
+Pendiente comprobar Fn+F7 y leer el último evento si no funciona.
+
+MENÚS FLOTANTES DEL PANEL
+El usuario confirmó que los controles multimedia funcionan al 100 %.
+Implementados menús Fuzzel para todos los controles propios del panel y
+selector de escritorio junto a los atajos; bandeja externa conserva menús
+de las aplicaciones. Sin paquetes nuevos.
+Pruebas: INI flotante aceptado por Fuzzel; parser de SSID/MAC escapados;
+contraseña de prueba pasada solo por stdin; batería con salud/autonomía;
+reversión de resolución al cancelar; todos los botones con acción definida;
+CSS aceptado por GTK; Python analizado; Hyprland: config ok.
+No se ejecutaron acciones reales de red/Bluetooth durante las pruebas.
+Presentación: unidad de usuario bajo demanda con inhibidor idle y PartOf.
+Despliegue respaldado en backup-20261128-110331-133793.
+Pendiente prueba visual del usuario tras refresh-desktop.sh.
+
+AUDIO CON SLIDERS Y SUPER+X
+El usuario confirmó menús flotantes y número de escritorio correctos.
+Audio sustituido por popup GtkLayerShell, disponible en el equipo.
+Pruebas: CSS GTK, lectura volumen/mute, cambio limitado a 100%, selección
+de salida y traslado de streams. Python analizado, Hyprland: config ok.
+Super+X usa hl.dsp.window.resize con mouse=true; sin submapas ni reglas
+globales. Pendiente prueba real del slider y redimensión por el usuario.
+
+PRUEBA REAL CONFIRMADA
+El usuario confirmó que funcionan tanto el popup de volumen con sliders
+como Super+X para redimensionar ventanas con el ratón.
+
+TEXTO SUPERPUESTO DESACTIVADO
+Hyprpaper 0.8.5 activa splash por defecto. Se desactivó en la configuración
+base, en el generador de futuras selecciones y en la selección actual.
+Se respaldó la preferencia y se conservó la imagen importada del usuario.
+El usuario confirmó que la frase desapareció al reiniciar bruma-wallpaper.
+
+COMPROBACIÓN PREVIA AL PRIMER COMMIT
+Validación Lua, Bash, Python y JSON correcta; suites test_install,
+test_adaptive, test_wallpapers, test_panel_menus y test_audio_popup pasan.
+Las confirmaciones gráficas del usuario constan en las secciones previas.

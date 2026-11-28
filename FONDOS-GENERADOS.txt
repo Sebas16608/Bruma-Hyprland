@@ -1,0 +1,7 @@
+Generados con la herramienta integrada image_gen; dos ilustraciones originales.
+
+1. config/bruma/wallpapers/anime-pueblo-lavanda.png
+Use case: stylized-concept. Asset type: wide desktop wallpaper, landscape 16:9, 2560x1440 if possible. Create an original anime background illustration of a peaceful Japanese hillside town at blue hour, distant mountains and a small railway station, delicate hand-painted cel animation look, elegant dark indigo, graphite and muted lavender palette coordinated with a minimalist dark Linux desktop. Calm expansive composition with generous quiet sky, a few warm amber windows, refined detailed foreground, no characters, no writing, no UI, no logos, no watermarks. Beautiful cinematic atmosphere, restrained saturation, useful as an everyday coding wallpaper.
+
+2. config/bruma/wallpapers/anime-lago-nocturno.png
+Use case: stylized-concept. Asset type: wide desktop wallpaper, landscape 16:9, 2560x1440 if possible. Create an original anime background illustration of a tranquil lakeside shrine under a starry night sky with faint lavender clouds and distant mountain silhouettes reflected in still water. Hand-painted cel animation scenery, modern elegant atmospheric artwork in dark graphite, midnight blue and muted lavender, subtle warm lantern light, spacious uncluttered composition suitable for a minimalist coding desktop. No people, no text, no UI, no logos, no watermarks.

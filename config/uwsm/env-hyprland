@@ -1,0 +1,5 @@
+# Solo Hyprland; UWSM limpia estas variables al terminar la sesión.
+export GTK_THEME=Breeze-Dark
+export XCURSOR_THEME=breeze_cursors
+export XCURSOR_SIZE=24
+export HYPRCURSOR_SIZE=24

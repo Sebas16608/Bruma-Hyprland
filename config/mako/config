@@ -1,0 +1,22 @@
+font=Adwaita Sans 10
+background-color=#202027
+text-color=#e8e5f0
+border-color=#c4b5fd
+border-size=1
+border-radius=6
+padding=12
+margin=8
+width=300
+height=150
+anchor=top-right
+outer-margin=32,8,8
+max-visible=3
+default-timeout=6000
+ignore-timeout=0
+[urgency=critical]
+border-color=#f2b8b5
+default-timeout=0
+[mode=do-not-disturb]
+invisible=1
+[mode=do-not-disturb urgency=critical]
+invisible=0
