@@ -2,12 +2,13 @@
 """Popup de audio con sliders, anclado al panel mediante Wayland layer-shell."""
 import fcntl,os,pathlib,re,subprocess
 import gi
+gi.require_foreign('cairo')
 gi.require_version('Gtk','3.0');gi.require_version('Gdk','3.0');gi.require_version('GtkLayerShell','0.1')
 from gi.repository import Gtk,Gdk,GLib,GtkLayerShell
 import launcher
 BIN=pathlib.Path(__file__).resolve().parent
 CSS=b'''
-window#bruma-audio { background: rgba(32,32,39,0.98); border: 1px solid #494153; border-radius: 12px; color: #e8e5f0; }
+window#bruma-audio { background: #202027; border: 1px solid #494153; border-radius: 12px; color: #e8e5f0; }
 #bruma-audio label { color: #e8e5f0; font-size: 13px; }
 #bruma-audio scale trough { min-height: 6px; background: #494153; border-radius: 6px; }
 #bruma-audio scale highlight { background: #c4b5fd; border-radius: 6px; }
@@ -27,7 +28,7 @@ class AudioPopup(Gtk.Window):
     def __init__(self):
         super().__init__(title='Audio · Bruma')
         self.set_decorated(False);self.set_name('bruma-audio');self.set_default_size(410,-1);self.set_resizable(False)
-        self.pending={};self.flush_timer=None;self.updating=False;self.closed=False;self.had_focus=False;self.mouse_inside=False;self.leave_timer=None
+        self.pending={};self.flush_timer=None;self.updating=False;self.closed=False
         GtkLayerShell.init_for_window(self);GtkLayerShell.set_namespace(self,'bruma-audio')
         GtkLayerShell.set_layer(self,GtkLayerShell.Layer.TOP);GtkLayerShell.set_exclusive_zone(self,0)
         GtkLayerShell.set_keyboard_mode(self,GtkLayerShell.KeyboardMode.ON_DEMAND)
@@ -44,6 +45,7 @@ class AudioPopup(Gtk.Window):
         Gtk.StyleContext.add_provider_for_screen(self.get_screen(),provider,Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
         self.set_app_paintable(True);visual=self.get_screen().get_rgba_visual()
         if visual:self.set_visual(visual)
+        self.connect('draw',self.draw_background)
         box=Gtk.Box(orientation=Gtk.Orientation.VERTICAL,spacing=12)
         for side in ('top','bottom','start','end'):getattr(box,'set_margin_'+side)(16)
         self.add(box)
@@ -64,10 +66,16 @@ class AudioPopup(Gtk.Window):
         footer=Gtk.Box(spacing=8);box.pack_start(footer,False,False,0)
         outputs=Gtk.Button(label='Salida de audio…');outputs.connect('clicked',self.outputs);footer.pack_start(outputs,True,True,0)
         advanced=Gtk.Button(label='Más ajustes…');advanced.connect('clicked',self.advanced);footer.pack_end(advanced,False,False,0)
-        self.connect('key-press-event',self.key);self.connect('focus-in-event',self.focus_in);self.connect('focus-out-event',self.focus_out);self.connect('destroy',self.on_destroy)
-        self.add_events(Gdk.EventMask.ENTER_NOTIFY_MASK|Gdk.EventMask.LEAVE_NOTIFY_MASK)
-        self.connect('enter-notify-event',self.pointer_enter);self.connect('leave-notify-event',self.pointer_leave)
+        self.connect('key-press-event',self.key);self.connect('destroy',self.on_destroy)
         self.refresh();self.refresh_timer=GLib.timeout_add(1000,self.refresh)
+
+    def draw_background(self,_,context):
+        # app_paintable evita el fondo automático de Gtk.Window en layer-shell.
+        style=self.get_style_context()
+        width,height=self.get_allocated_width(),self.get_allocated_height()
+        Gtk.render_background(style,context,0,0,width,height)
+        Gtk.render_frame(style,context,0,0,width,height)
+        return False
 
     def changed(self,slider,target):
         if self.updating:return
@@ -112,34 +120,8 @@ class AudioPopup(Gtk.Window):
         if event.keyval==Gdk.KEY_Escape:self.destroy();return True
         return False
 
-    def focus_in(self,*_):self.had_focus=True;return False
-
-    def focus_out(self,*_):
-        if self.had_focus:self.destroy()
-        return False
-
-    def pointer_enter(self,_,event):
-        if event.detail==Gdk.NotifyType.INFERIOR:return False
-        self.mouse_inside=True
-        if self.leave_timer:GLib.source_remove(self.leave_timer);self.leave_timer=None
-        return False
-
-    def pointer_leave(self,_,event):
-        if event.detail==Gdk.NotifyType.INFERIOR:return False
-        self.mouse_inside=False
-        if not event.state&Gdk.ModifierType.BUTTON1_MASK:
-            if self.leave_timer:GLib.source_remove(self.leave_timer)
-            self.leave_timer=GLib.timeout_add(350,self.close_if_outside)
-        return False
-
-    def close_if_outside(self):
-        self.leave_timer=None
-        if not self.mouse_inside:self.destroy()
-        return False
-
     def on_destroy(self,*_):
         self.closed=True
-        if self.leave_timer:GLib.source_remove(self.leave_timer);self.leave_timer=None
         if self.flush_timer is not None:GLib.source_remove(self.flush_timer);self.flush_timer=None
         if self.pending:self.flush()
         if getattr(self,'refresh_timer',None):GLib.source_remove(self.refresh_timer)

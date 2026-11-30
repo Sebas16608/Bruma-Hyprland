@@ -77,6 +77,9 @@ def command(args):
     if not args or 'Hyprland' not in os.environ.get('XDG_CURRENT_DESKTOP', '').split(':'):
         return args
     binary = Path(args[0]).name
+    if binary in ('steam', 'steam-runtime', 'steam-native'):
+        # Solo escala la interfaz de Steam; conservar URIs y argumentos de juegos.
+        return ['env', 'STEAM_FORCE_DESKTOPUI_SCALING=1', *args]
     if binary in CHROMIUM:
         requested = read_flags(CONFIG/'chromium-flags.conf') or FLAGS
         return [args[0], *app_arguments(args[1:], requested, fedora_defaults())]

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Controles del panel: solo las acciones elegidas por el usuario cambian estado."""
-import calendar,datetime,json,os,pathlib,re,subprocess,sys
+import json,os,pathlib,re,subprocess,sys
 from menu_backend import choose,password,clean,CONFIG
 import display_model,wallpaper_model
 BIN=pathlib.Path(__file__).resolve().parent
@@ -200,8 +200,7 @@ def workspaces():
     if chosen:call('hyprctl','eval',f'hl.dispatch(hl.dsp.focus({{workspace={chosen}}}))')
 
 def clock():
-    now=datetime.datetime.now()
-    info(now.strftime('%d/%m/%Y · %H:%M'),calendar.month(now.year,now.month).splitlines())
+    launch('python3',BIN/'calendar_popup.py')
 
 def session():
     action=choose('Sesión',[('Bloquear','lock'),('Suspender','suspend'),('Cerrar sesión','logout')])

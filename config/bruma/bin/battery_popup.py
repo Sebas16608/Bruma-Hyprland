@@ -2,6 +2,7 @@
 """Popup de batería con selector de perfiles de energía, sin cambios al abrir."""
 import fcntl,os,pathlib,subprocess,threading
 import gi
+gi.require_foreign('cairo')
 gi.require_version('Gtk','3.0');gi.require_version('Gdk','3.0');gi.require_version('GtkLayerShell','0.1')
 from gi.repository import Gtk,Gdk,GLib,GtkLayerShell
 from power_profiles import PowerProfiles,ORDER,LABELS
@@ -9,7 +10,7 @@ from panel_menus import battery_lines
 import launcher
 BIN=pathlib.Path(__file__).resolve().parent
 CSS=b'''
-window#bruma-battery { background: rgba(32,32,39,0.98); border: 1px solid #494153; border-radius: 12px; color: #e8e5f0; }
+window#bruma-battery { background: #202027; border: 1px solid #494153; border-radius: 12px; color: #e8e5f0; }
 #bruma-battery label { color: #e8e5f0; font-size: 13px; }
 #bruma-battery button { border-radius: 7px; }
 #bruma-battery button:checked { background: #c4b5fd; color: #211a30; }
@@ -36,6 +37,7 @@ class BatteryPopup(Gtk.Window):
         Gtk.StyleContext.add_provider_for_screen(self.get_screen(),provider,Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
         self.set_app_paintable(True);visual=self.get_screen().get_rgba_visual()
         if visual:self.set_visual(visual)
+        self.connect('draw',self.draw_background)
         box=Gtk.Box(orientation=Gtk.Orientation.VERTICAL,spacing=14)
         for side in ('top','bottom','start','end'):getattr(box,'set_margin_'+side)(16)
         self.add(box)
@@ -58,6 +60,14 @@ class BatteryPopup(Gtk.Window):
         self.connect('key-press-event',self.key);self.connect('destroy',self.on_destroy)
         self.refresh_timer=GLib.timeout_add_seconds(10,self.refresh_battery);self.refresh_battery()
         threading.Thread(target=self.load_profiles,daemon=True).start()
+
+    def draw_background(self,_,context):
+        # app_paintable evita el fondo automático de Gtk.Window en layer-shell.
+        style=self.get_style_context()
+        width,height=self.get_allocated_width(),self.get_allocated_height()
+        Gtk.render_background(style,context,0,0,width,height)
+        Gtk.render_frame(style,context,0,0,width,height)
+        return False
 
     def refresh_battery(self):
         if self.closed:return False

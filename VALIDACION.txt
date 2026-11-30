@@ -371,3 +371,52 @@ Escape, botón X y navegación explícita como formas de cerrar, con teclado
 ON_DEMAND. No se cambiaron acciones de perfiles ni consulta de batería.
 Sintaxis Python válida; instalación atómica con respaldo. Pendiente prueba
 visual al cerrar y volver a abrir el popup del panel.
+
+POPUP DE VOLUMEN ESTABLE (2026-11-30)
+Retirado autocierre por foco y movimiento del cursor, igual que batería.
+Conservados X/Escape, navegación, escritura pendiente de sliders al cerrar
+y teclado ON_DEMAND. Instalación atómica con respaldo; sintaxis válida.
+Pendiente prueba visual al cerrar y volver a abrir el menú.
+
+ESCALA DE STEAM (2026-11-30)
+Steam RPM 1.0.0.87 detectado. Wrapper Bruma añade únicamente la variable
+STEAM_FORCE_DESKTOPUI_SCALING=1 para steam/steam-runtime/steam-native
+en Hyprland. Argumentos y URI intactos; KDE sin cambio. Sintaxis Python y
+pruebas de lanzadores nativos correctas. Instalado con respaldo atómico.
+Pendiente reinicio voluntario completo de Steam y comprobación visual.
+No se cerró el cliente ni se modificaron partidas o ajustes de juegos.
+
+CALENDARIO GRÁFICO (2026-11-30)
+El calendario anterior era texto de calendar.month en Fuzzel: clean
+eliminaba espacios de alineación y usaba tipografía proporcional.
+Sustituido por GTK/layer-shell con cuadrícula, español, Hoy y navegación.
+Comprobados límites de año, transición diciembre/enero, fecha española,
+febrero bisiesto, sintaxis Python y CSS. Pruebas del panel correctas.
+Instalados dos archivos con respaldo y hashes verificados. Pendiente
+prueba visual al cerrar el menú anterior y hacer clic otra vez en reloj.
+No requiere recargar Waybar ni instalar paquetes.
+
+FONDOS DE VOLUMEN Y BATERÍA (2026-11-30)
+Fondo sólido grafito y pintado explícito Gtk.render_background/render_frame
+porque app_paintable puede omitir el fondo automático de Gtk.Window.
+CSS GTK de ambos menús aceptado, integración Cairo disponible, sintaxis
+y pruebas existentes de audio/perfiles correctas. Dos archivos instalados
+atómicamente con respaldo. Pendiente comprobación visual al reabrir.
+
+FONDO DEL OSD (2026-11-30)
+Añadido fondo sólido #202027 y pintado Gtk.render_background/render_frame,
+igual que los popups de volumen/batería. Sin cambios a eventos, duración,
+controles ni región de entrada vacía. Prueba feedback/CSS correcta.
+Instalado con respaldo y hash comprobado; pendiente reinicio del servicio
+y confirmación visual desde la sesión del usuario.
+
+INDICADOR BLOQ NUM (2026-11-30)
+Dos LEDs input*::numlock legibles en el sistema. Iconos simbólicos de
+candado cerrado/abierto presentes en Breeze/Breeze-dark/Adwaita.
+Añadidos observador pasivo del estado y aviso compacto sin barra de nivel.
+Cambios de estado, arranque y hotplug probados con fixtures; no hay avisos
+falsos por conectar/quitar dispositivos. CSS/protocolo y controles de
+volumen/brillo siguen pasando. Sin nuevas dependencias ni atajos.
+Dos archivos instalados con respaldo; lector instalado detecta ambos
+teclados y no emite cambio al iniciar. Pendiente reiniciar servicio y
+comprobar el aviso en la sesión real. No se alteró el estado de Bloq Num.

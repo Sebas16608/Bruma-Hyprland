@@ -315,7 +315,7 @@ con icono, porcentaje y barra lavanda durante 1,4 s. Incluye silencio de
 altavoces y micrófono. Se muestra en el monitor bajo el cursor, sin foco
 de teclado, sin interceptar clics y sin reservar espacio de pantalla.
 Servicio de usuario bruma-osd, ligado a graphical-session.target.
-Usa eventos por socket Unix privado en XDG_RUNTIME_DIR, sin sondeo continuo.
+Audio y brillo usan eventos por socket Unix privado en XDG_RUNTIME_DIR.
 Si el indicador no está activo, los controles siguen funcionando.
 Activación tras instalar: bash ~/.config/bruma/bin/refresh-desktop.sh
 Prueba sin cambiar audio real: python3 test_feedback.py
@@ -425,3 +425,43 @@ wrappers Flatpak instalados de Spotify/Obsidian.
 El popup de batería permanece abierto al pasar el cursor por él o perder
 el foco. Cerrar con su botón X o Escape; Brillo/Más opciones lo sustituyen
 por el menú elegido. No captura el teclado de forma exclusiva.
+
+El menú de volumen, igual que el de batería, permanece abierto al mover
+el cursor o cambiar el foco. Se cierra con X/Escape; elegir salida o
+ajustes avanzados lo sustituye por la opción elegida.
+
+Steam abierto desde el lanzador de Bruma recibe
+STEAM_FORCE_DESKTOPUI_SCALING=1 para mostrar su interfaz al 100 %.
+Se conservan las URIs steam:// y argumentos. No cambia el DPI global,
+los ajustes gráficos de juegos ni los lanzadores de KDE. Para aplicarlo,
+terminar los juegos y salir de Steam mediante Steam → Salir; después
+abrir Steam de nuevo desde Super+Espacio. Cerrar solo la ventana puede
+dejar el cliente en la bandeja con la escala anterior.
+
+CALENDARIO DEL PANEL
+Clic en el reloj abre un calendario gráfico flotante centrado bajo el
+panel, en el monitor del cursor. Semana de lunes a domingo, meses y
+fechas en español, día actual resaltado, selección de día y botón Hoy.
+Flechas para cambiar mes, X/Escape para cerrar. Permanece abierto al
+mover el cursor, sin captura exclusiva de teclado. No modifica la hora
+del sistema ni añade cuentas, eventos o sincronización externa.
+
+Los popups de volumen y batería usan fondo sólido #202027, borde fino y
+esquinas redondeadas. El fondo se pinta explícitamente en la superficie
+GTK layer-shell para evitar que app_paintable deje el interior transparente.
+Cerrar y volver a abrir los menús para cargar un cambio de estilo.
+
+Los indicadores inferiores de volumen, micrófono y brillo comparten el
+fondo sólido grafito de los menús. Tras actualizar osd.py, recargar con:
+   systemctl --user restart bruma-osd.service
+Conservan cierre tras 1,4 segundos, teclado NONE y clics transparentes.
+
+BLOQ NUM
+El OSD muestra un aviso compacto (aprox. 230×54) con candado cerrado/abierto,
+un 1 y Activado/Desactivado al cambiar Bloq Num. Dura 1,1 segundos.
+Lee solo /sys/class/leds/*::numlock/brightness cada 250 ms y detecta
+teclados nuevos cada dos segundos. No intercepta pulsaciones, no lee
+/dev/input ni escribe LEDs. Conectar/desconectar teclados no genera avisos.
+No cambia la configuración de Hyprland ni el funcionamiento de Bloq Num.
+Activar: systemctl --user restart bruma-osd.service
+Prueba aislada con LEDs ficticios: python3 test_numlock.py
