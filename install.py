@@ -4,11 +4,15 @@ import argparse, datetime, hashlib, json, os, pathlib, shutil, subprocess, sys, 
 ROOT = pathlib.Path(__file__).resolve().parent
 CONFIG = pathlib.Path(os.environ.get("XDG_CONFIG_HOME", pathlib.Path.home()/".config"))
 STATE = pathlib.Path(os.environ.get("XDG_STATE_HOME", pathlib.Path.home()/".local/state"))/"bruma"
-SERVICES = ["bruma-"+s+".service" for s in ("waybar", "mako", "idle", "polkit", "wallpaper")]
-COMMANDS = "Hyprland hyprctl uwsm hyprpaper spectacle playerctl waybar fuzzel mako makoctl hyprlock hypridle kitty grim slurp wpctl brightnessctl jq wl-copy notify-send dolphin blueman-manager pavucontrol nmtui nmcli bluetoothctl pactl systemd-inhibit xdg-user-dir xdg-settings less".split()
+SERVICES = ["bruma-"+s+".service" for s in ("waybar", "idle", "polkit", "wallpaper", "clipboard", "theme", "osd")] + ["swaync.service"]
+COMMANDS = "Hyprland hyprctl uwsm hyprpaper spectacle playerctl waybar fuzzel swaync swaync-client hyprlock hypridle kitty grim slurp wpctl brightnessctl jq wl-copy wl-paste cliphist notify-send dolphin blueman-manager pavucontrol nmtui nmcli bluetoothctl pactl systemd-inhibit xdg-user-dir xdg-settings less".split()
 
 def lexists(p): return os.path.lexists(p)
 def digest(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+def unit_path(unit):
+    return pathlib.Path('/usr/lib/systemd/user/swaync.service') if unit == 'swaync.service' else CONFIG/'systemd/user'/unit
+def unit_link(unit):
+    return str(unit_path(unit)) if unit == 'swaync.service' else '../'+unit
 def sources():
     files=[p for p in (ROOT/"config").rglob("*") if p.is_file() and "__pycache__" not in p.parts]
     # Instalar dependencias antes del punto de entrada observado por Hyprland.
@@ -45,7 +49,7 @@ def apply(activate, offline=False):
     if activate and offline:
         for unit in SERVICES:
             link=CONFIG/"systemd/user/graphical-session.target.wants"/unit
-            if lexists(link) and (not link.is_symlink() or link.resolve() != (CONFIG/"systemd/user"/unit).resolve()):
+            if lexists(link) and (not link.is_symlink() or link.resolve() != unit_path(unit).resolve()):
                 sys.exit(f"Habilitación previa no gestionada: {link}")
     STATE.mkdir(parents=True,exist_ok=True,mode=0o700)
     folder=STATE/("backup-"+datetime.datetime.now().strftime("%Y%m%d-%H%M%S-%f"))
@@ -71,7 +75,7 @@ def apply(activate, offline=False):
                     link=wants/unit
                     if not lexists(link):
                         data["enabled_by_us"].append(unit);save_manifest(folder,data)
-                        link.symlink_to("../"+unit)
+                        link.symlink_to(unit_link(unit))
                 data["activation_mode"]="offline"
                 print("Unidades habilitadas en disco; Hyprland recargará systemd antes de uwsm finalize.")
             else:
@@ -87,6 +91,7 @@ def apply(activate, offline=False):
         raise
     print(f"Instalado. Respaldo y manifiesto: {folder}")
     print("Los servicios arrancarán al entrar en Hyprland (uwsm-managed); No se han arrancado servicios con este instalador.")
+    return folder
 
 def rollback(folder, offline=False):
     folder=folder.resolve(); data=json.loads((folder/"manifest.json").read_text())
@@ -101,7 +106,7 @@ def rollback(folder, offline=False):
         sys.exit("Para restauración offline, salir primero de Hyprland y usar KDE o TTY.")
     for unit in data["enabled_by_us"]:
         link=CONFIG/"systemd/user/graphical-session.target.wants"/unit
-        if offline and lexists(link) and (not link.is_symlink() or os.readlink(link)!="../"+unit):
+        if offline and lexists(link) and (not link.is_symlink() or os.readlink(link)!=unit_link(unit)):
             sys.exit(f"Habilitación modificada: {link}")
     for unit in data["enabled_by_us"]:
         if offline:

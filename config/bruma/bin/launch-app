@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Fuzzel proporciona el ID de la aplicación sin alterar sus entradas en KDE.
+set -euo pipefail
+bin=$(dirname -- "$(realpath -- "$0")")
+source "$bin/../../uwsm/env-hyprland"
+theme=(env "ELECTRON_OZONE_PLATFORM_HINT=$ELECTRON_OZONE_PLATFORM_HINT" "GTK_THEME=$GTK_THEME" "QT_QPA_PLATFORMTHEME=$QT_QPA_PLATFORMTHEME" "QT_STYLE_OVERRIDE=$QT_STYLE_OVERRIDE" "QT_QUICK_CONTROLS_STYLE=$QT_QUICK_CONTROLS_STYLE")
+entry=${DESKTOP_ENTRY_ID:-${FUZZEL_DESKTOP_FILE_ID:-}}
+case "$entry" in
+ org.kde.spectacle.desktop) exec uwsm app -- "${theme[@]}" python3 "$bin/panel_menus.py" screenshot ;;
+ org.kde.dolphin.desktop) shift; exec uwsm app -- "${theme[@]}" dolphin --new-window "$@" ;;
+ chromium.desktop|chromium-browser.desktop) exec uwsm app -- "${theme[@]}" python3 "$bin/native-app.py" "$@" --force-dark-mode ;;
+esac
+exec uwsm app -- "${theme[@]}" python3 "$bin/native-app.py" "$@"

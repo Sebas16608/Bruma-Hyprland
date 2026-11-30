@@ -36,6 +36,12 @@ class Wallpapers(Gtk.Window):
         add=Gtk.Button.new_from_icon_name('list-add-symbolic',Gtk.IconSize.BUTTON)
         add.set_label('Añadir fondos');add.set_always_show_image(True)
         add.get_style_context().add_class('suggested-action');add.connect('clicked',self.add_images);header.pack_end(add,False,False,0)
+        destinations=Gtk.Box(spacing=0);destinations.get_style_context().add_class('linked')
+        self.desktop_target=Gtk.RadioButton.new_with_label_from_widget(None,'Escritorio')
+        self.lock_target=Gtk.RadioButton.new_with_label_from_widget(self.desktop_target,'Bloqueo / suspensión')
+        for button in (self.desktop_target,self.lock_target):
+            button.set_mode(False);destinations.pack_start(button,True,True,0)
+        self.desktop_target.set_active(True);box.pack_start(destinations,False,False,0)
         scroll=Gtk.ScrolledWindow();scroll.set_policy(Gtk.PolicyType.NEVER,Gtk.PolicyType.AUTOMATIC);box.pack_start(scroll,True,True,0)
         self.gallery=Gtk.FlowBox();self.gallery.set_selection_mode(Gtk.SelectionMode.SINGLE)
         self.gallery.set_homogeneous(True);self.gallery.set_min_children_per_line(1);self.gallery.set_max_children_per_line(4)
@@ -50,7 +56,22 @@ class Wallpapers(Gtk.Window):
         self.fit=Gtk.ComboBoxText();self.fit.append('cover','Rellenar · recorta los bordes');self.fit.append('contain','Ajustar · imagen completa');self.fit.set_active_id('cover');row.pack_start(self.fit,True,True,0)
         self.apply_button=Gtk.Button(label='Aplicar fondo');self.apply_button.connect('clicked',self.apply);row.pack_end(self.apply_button,False,False,0)
         self.status=Gtk.Label(label='Elige una imagen y aplícala en todas tus pantallas.',xalign=0);self.status.set_line_wrap(True);box.pack_start(self.status,False,False,0)
-        self.files=[];self.refresh()
+        self.files=[]
+        for button in (self.desktop_target,self.lock_target):button.connect('toggled',self.destination_changed)
+        self.destination_changed(self.desktop_target)
+
+    def target(self):
+        return 'lock' if self.lock_target.get_active() else 'desktop'
+
+    def destination_changed(self,button):
+        if not button.get_active():return
+        target=self.target();path,fit=wallpapers.current(target)
+        self.fit.set_active_id(fit);self.fit.set_sensitive(target=='desktop')
+        self.fit.set_tooltip_text('El fondo de bloqueo siempre rellena la pantalla.' if target=='lock' else 'Cómo ajustar la imagen en el escritorio.')
+        self.apply_button.set_label('Aplicar al bloqueo' if target=='lock' else 'Aplicar al escritorio')
+        self.refresh(path)
+        actual='Actual: '+path.name+'. ' if path else ''
+        self.status.set_text(actual+('Se muestra al bloquear o despertar. El escritorio conserva su fondo.' if target=='lock' else 'Se aplica al escritorio de todas tus pantallas. El bloqueo conserva su fondo.'))
 
     def selected_path(self):
         selected=self.gallery.get_selected_children()
@@ -101,7 +122,12 @@ class Wallpapers(Gtk.Window):
         path=self.selected_path()
         if not path:return
         try:
-            wallpapers.apply(path,self.fit.get_active_id());self.status.set_text('Fondo aplicado y guardado. Puedes elegir otro cuando quieras.')
+            if self.target()=='lock':
+                wallpapers.apply_lock(path)
+                self.status.set_text('Fondo de bloqueo guardado. Aparecerá al bloquear o al despertar; prueba Super+L.')
+            else:
+                wallpapers.apply(path,self.fit.get_active_id())
+                self.status.set_text('Fondo del escritorio aplicado. El fondo de bloqueo se conserva.')
         except Exception as exception:error(self,exception)
 
 if __name__=='__main__':

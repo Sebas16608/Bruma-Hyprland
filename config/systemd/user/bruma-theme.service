@@ -1,0 +1,17 @@
+[Unit]
+Description=Bruma dark color preference for this Hyprland session
+PartOf=graphical-session.target
+After=graphical-session.target
+ConditionEnvironment=XDG_CURRENT_DESKTOP=Hyprland
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/python3 %h/.config/bruma/bin/theme-session.py start
+ExecStop=/usr/bin/python3 %h/.config/bruma/bin/theme-session.py stop
+TimeoutStartSec=30
+TimeoutStopSec=30
+UMask=0077
+
+[Install]
+WantedBy=graphical-session.target

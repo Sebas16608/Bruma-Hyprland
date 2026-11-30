@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 case "${1:-help}" in
+ feedback) shift; exec python3 "$(dirname "$0")/feedback.py" "$@" ;;
+ files) shift; exec uwsm app -- env QT_QPA_PLATFORMTHEME=kde QT_STYLE_OVERRIDE=Breeze QT_QUICK_CONTROLS_STYLE=org.kde.desktop dolphin --new-window "$@" ;;
  panel) shift; exec uwsm app -- python3 "$(dirname "$0")/panel_menus.py" "$@" ;;
  launcher) exec uwsm app -- python3 "$(dirname "$0")/launcher.py" ;;
  wifi) exec uwsm app -- kcmshell6 kcm_mobile_wifi ;;
@@ -11,13 +13,14 @@ case "${1:-help}" in
  browser)
    entry=$(xdg-settings get default-web-browser)
    [[ "$entry" == *.desktop ]] || { printf 'No hay navegador predeterminado configurado\n' >&2; exit 1; }
+   case "$entry" in
+    chromium.desktop|chromium-browser.desktop) exec uwsm app -- env GTK_THEME=Breeze-Dark python3 "$(dirname "$0")/native-app.py" chromium-browser --force-dark-mode ;;
+   esac
    exec uwsm app -- "$entry" ;;
  lock) systemctl --user start bruma-lock.service ;;
- dnd) makoctl mode -t do-not-disturb ;;
- dnd-status)
-   if makoctl mode | grep -qx do-not-disturb; then
-     printf '%s\n' '{"text":"\uf1f6","class":"active","tooltip":"No molestar activo"}'
-   else printf '%s\n' '{"text":"\uf0f3","tooltip":"Notificaciones activas"}'; fi ;;
+ notifications) exec swaync-client --toggle-panel --skip-wait ;;
+ dnd) exec swaync-client --toggle-dnd --skip-wait ;;
+ dnd-status) exec swaync-client --subscribe-waybar ;;
  menu) exec uwsm app -- python3 "$(dirname "$0")/panel_menus.py" session ;;
  monitors) exec uwsm app -- python3 "$(dirname "$0")/displays.py" ;;
  profiles)

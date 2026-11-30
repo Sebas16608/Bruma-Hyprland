@@ -45,3 +45,8 @@ tooltip label { padding: 8px; }
 
 #custom-workspace { color: #211a30; background: #c4b5fd; font-weight: 700; min-width: 16px; padding: 0 6px; margin: 3px 3px 3px 0; border-radius: 6px; }
 #custom-workspace:hover { background: #d8ccff; }
+
+#custom-clipboard { padding: 0 7px; margin: 2px 0; border-radius: 7px; color: #c4b5fd; }
+#custom-clipboard:hover { background: #363043; color: #d8ccff; }
+
+#custom-dnd.dnd-none, #custom-dnd.dnd-notification, #custom-dnd.cc-open { color: #c4b5fd; background: #363043; }

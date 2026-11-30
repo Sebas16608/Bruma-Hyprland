@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Fuzzel ajustado al área lógica del monitor bajo el cursor, sin DPI EDID."""
-import configparser,json,os,pathlib,subprocess,sys,tempfile
+import configparser,json,os,pathlib,shlex,subprocess,sys,tempfile
 
 def query(command):
     return json.loads(subprocess.check_output(['hyprctl','-j',command],text=True,timeout=3))
@@ -35,6 +35,11 @@ def options(monitor):
     # La laptop conserva el tamaño del tema; el render no depende de un EDID falso.
     return args
 
+def application_prefix():
+    # Fuzzel entrega la identidad del .desktop al prefijo de lanzamiento.
+    helper=pathlib.Path(__file__).resolve().with_name('launch-app')
+    return shlex.join([str(helper)])
+
 def main():
     try:
         monitors=query('monitors')
@@ -51,6 +56,7 @@ def main():
     for argument in options(monitor):
         key,value=argument[2:].split('=',1)
         config['main'][key]=value
+    config['main']['launch-prefix']=application_prefix()
     runtime=os.environ.get('XDG_RUNTIME_DIR') or None
     with tempfile.NamedTemporaryFile(mode='w',prefix='bruma-fuzzel-',suffix='.ini',dir=runtime,delete=False) as file:
         config.write(file);path=file.name

@@ -7,6 +7,7 @@ Super + B                 Navegador predeterminado
 Super + Q                 Cerrar ventana
 Super + F                 Pantalla completa
 Super + V                 Flotante / mosaico
+Super + Shift + V         Historial del portapapeles (texto e imágenes)
 Super + X (mantener)       Redimensionar con el ratón o touchpad
 Super + Ctrl + flechas    Ajustar tamaño en pasos de 30 px (mantener para repetir)
 Super + Ctrl + Enter      Flotante, centrada, 75% del monitor
@@ -26,7 +27,7 @@ Super + M                 Ajustes gráficos de pantalla
 Super + L                 Bloquear
 Super + Escape            Bloquear / suspender / cerrar sesión
 Super + N                 No molestar
-Super + Shift + N         Restaurar última notificación
+Super + Shift + N         Centro de notificaciones
 Super + Shift + R         Recargar configuración (restablece monitores)
 Super + F1                 Ventana de atajos con búsqueda
 Print                     Captura de región → editor Spectacle
@@ -38,7 +39,8 @@ Fn + tecla multimedia     Pausa, siguiente y anterior (según teclado)
 Super + Alt + Espacio     Reproducir/pausar el reproductor MPRIS disponible
 YouTube: Espacio          Pausa con el reproductor enfocado; K también pausa
 
-Barra: campana activa no molestar; ojo activa modo presentación.
+Barra: campana abre notificaciones; clic derecho alterna No molestar.
+El ojo activa modo presentación.
 Cámara captura región; botón de encendido abre menú de sesión.
 El modo presentación evita bloqueo por inactividad: desactívalo al terminar.
 No impide el bloqueo manual ni al suspender.

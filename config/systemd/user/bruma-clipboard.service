@@ -1,0 +1,19 @@
+[Unit]
+Description=Bruma clipboard history for this Hyprland session
+PartOf=graphical-session.target
+After=graphical-session.target
+ConditionEnvironment=XDG_CURRENT_DESKTOP=Hyprland
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/python3 %h/.config/bruma/bin/clipboard.py watch
+Restart=on-failure
+RestartSec=2
+RuntimeDirectory=bruma-clipboard
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=restart
+UMask=0077
+Slice=background-graphical.slice
+
+[Install]
+WantedBy=graphical-session.target

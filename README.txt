@@ -151,7 +151,10 @@ de ella para trabajar: cada navegador/Electron puede tener requisitos propios.
 Hyprland captura mediante grim/slurp, guarda en Imágenes/Capturas, copia al
 portapapeles y abre Spectacle con --edit-existing para anotar/copiar/guardar.
 Spectacle 6.8.3 depende de KWin para captura nativa Wayland; no se sustituye
-su configuración de Plasma. No hay historial persistente de portapapeles.
+su configuración de Plasma. Al abrir Spectacle desde Super+Espacio, el prefijo
+del lanzador redirige al menú de capturas de Bruma. El ejecutable nativo sigue
+siendo el de KDE; no se modifica su entrada .desktop ni la sesión Plasma.
+No hay historial persistente de portapapeles.
 
 Bloqueo a los 10 minutos; DPMS a los 11; sin suspensión automática añadida.
 hypridle respeta inhibidores y espera confirmación de bloqueo antes de
@@ -167,13 +170,14 @@ modifica keyd. Diagnóstico: Super+F1 → Probar teclas multimedia.
 Solo lee teclas en su propia ventana y registra el último símbolo XF86/Fn;
 no registra letras ni texto de otras ventanas.
 
-En YouTube, Espacio depende del foco dentro del reproductor; K también pausa.
+En YouTube, haz clic en la barra de progreso para que Espacio pause o reanude.
+K también pausa con el reproductor enfocado.
 Mover el cursor a otra ventana cambia dónde llegan las teclas.
 
 UWSM Y MANTENIMIENTO
 
-Autostart de usuario: bruma-waybar, bruma-mako, bruma-idle, bruma-polkit y
-bruma-wallpaper. Se ligan a graphical-session.target y a Hyprland.
+Autostart de usuario: bruma-waybar, swaync, bruma-idle, bruma-polkit y
+bruma-wallpaper y bruma-clipboard. Se ligan a graphical-session.target y a Hyprland.
 Bloqueo y presentación son bajo demanda. Las apps se lanzan con uwsm app.
 Las variables GTK_THEME y del cursor solo se aplican en la sesión Hyprland.
 Se reutilizan el tema oscuro y los módulos KDE sin reescribir kdeglobals.
@@ -197,7 +201,7 @@ VALIDAR
 En una sesión real:
   hyprctl configerrors
   systemctl --user --failed
-  systemctl --user status bruma-waybar bruma-mako bruma-idle bruma-polkit
+  systemctl --user status bruma-waybar swaync bruma-idle bruma-polkit
   journalctl --user -b -u bruma-waybar -u bruma-idle
 
 El sandbox de Codex no tiene acceso al bus/IPC gráfico. Algunas pruebas
@@ -223,3 +227,184 @@ https://wiki.hypr.land/hypr-ecosystem/user/hyprpaper/
 https://github.com/Vladimir-csp/uwsm
 https://support.google.com/youtube/answer/7631406?hl=es
 /usr/share/hypr/hyprland.lua y stubs/hl.meta.lua del paquete instalado.
+
+BATERÍA Y PERFILES DE ENERGÍA
+El icono de batería abre un popup con Ahorro, Equilibrado y Rendimiento.
+Marca el perfil actual y solo permite los modos que publica el servicio.
+Se comunica por la API PowerProfiles con tuned-ppd ya instalado en Fedora.
+También admite el nombre anterior de esa API por compatibilidad.
+Abrir el popup no cambia el perfil; elegir un botón sí lo solicita al
+servicio y respeta la autorización del sistema. No se crean políticas
+polkit ni se modifican /etc/tuned, Plasma, perfiles VPN o servicios globales.
+Los cambios hechos desde KDE se reflejan en el popup y viceversa.
+Equilibrado equivale al modo normal. Rendimiento prioriza velocidad y puede
+aumentar consumo; las limitaciones que reporte el sistema se muestran.
+Brillo y Más opciones conservan el resto de acciones de la batería.
+No necesita reiniciar Waybar: cerrar el menú anterior y pulsar batería.
+Prueba aislada sin cambiar la energía real: python3 test_power_profiles.py.
+
+PORTAPAPELES CON HISTORIAL DE SESIÓN
+
+Super+Shift+V o el icono de portapapeles del panel abre un menú con búsqueda.
+Seleccionar un elemento lo vuelve a copiar; pegar normalmente con Ctrl+V
+o Ctrl+Shift+V en terminales. Super+V conserva su función de ventana flotante.
+Texto e imágenes, hasta 100 entradas y 5 MB por elemento. Ctrl+C/Ctrl+V
+y la selección primaria con el botón central conservan su comportamiento.
+Se puede pausar/reanudar el historial, eliminar una entrada o vaciarlo.
+
+Se necesita cliphist 0.7 de Fedora, además de wl-clipboard ya instalado.
+Para activar desde una terminal normal de la sesión:
+   bash setup-clipboard.sh
+El script comprueba dependencias y solicita sudo para paquetes ausentes,
+respalda/aplica configuraciones, habilita el servicio de usuario, lo inicia
+y recarga el panel y los atajos. No instala scripts descargados.
+
+Servicio bruma-clipboard: dos observadores wl-paste bajo un supervisor de
+usuario, ligado a graphical-session.target y limitado a Hyprland.
+El historial se guarda en $XDG_RUNTIME_DIR/bruma-clipboard/history.db, con
+directorio 0700 y umask 077; systemd lo retira al detener el servicio o salir
+de la sesión. Un reinicio del servicio conserva el historial de esa sesión.
+No se guarda en el repositorio ni en un archivo permanente de la cuenta.
+Pausar deja de almacenar copias nuevas y conserva las entradas existentes.
+Vaciar solicita confirmación y también limpia el portapapeles actual.
+
+Se omiten copias marcadas CLIPBOARD_STATE=sensitive y tipos conocidos de
+gestores de contraseñas. Esto depende de que la aplicación marque el dato;
+no permite reconocer todas las contraseñas o tokens copiados como texto.
+El contenido no se incluye en notificaciones, argumentos de proceso ni logs.
+No se lee ni exporta el historial real durante las pruebas del proyecto.
+
+Prueba aislada con datos de ejemplo y una imagen incluida:
+   python3 test_clipboard.py
+Comprobar servicio desde la sesión:
+   systemctl --user status bruma-clipboard.service
+
+FASTFETCH · BRUMA
+
+Ejecutar: fastfetch
+Configuración: config/fastfetch/config.jsonc; install.py la instala como
+~/.config/fastfetch/config.jsonc con respaldo de cualquier archivo anterior.
+Logo pequeño de Fedora en lavanda, etiquetas en español, ancho compacto
+y datos de sesión, monitores, CPU, RAM, disco, batería y actividad.
+Sin consultas de red, scripts externos ni requisito de Nerd Fonts.
+Los datos se detectan al ejecutar; no se fija la versión del sistema ni
+la resolución de los monitores. No se modifica el inicio del shell.
+Comprobado con Fastfetch 2.68.1.
+
+INDICADORES DE VOLUMEN / BRILLO Y BLOQUEO
+
+Las teclas multimedia conservan sus acciones y muestran una tarjeta Bruma
+con icono, porcentaje y barra lavanda durante 1,4 s. Incluye silencio de
+altavoces y micrófono. Se muestra en el monitor bajo el cursor, sin foco
+de teclado, sin interceptar clics y sin reservar espacio de pantalla.
+Servicio de usuario bruma-osd, ligado a graphical-session.target.
+Usa eventos por socket Unix privado en XDG_RUNTIME_DIR, sin sondeo continuo.
+Si el indicador no está activo, los controles siguen funcionando.
+Activación tras instalar: bash ~/.config/bruma/bin/refresh-desktop.sh
+Prueba sin cambiar audio real: python3 test_feedback.py
+Hyprlock muestra anime-lago-nocturno.png en todos los monitores, con
+oscurecimiento suave y un pase de desenfoque. La autenticación y los
+tiempos de bloqueo/suspensión se conservan. Probar con Super+L.
+Durante la suspensión/DPMS la pantalla sigue apagada; la imagen aparece
+en la pantalla de bloqueo al despertar. No se cambia SDDM.
+
+GALERÍA: ESCRITORIO Y BLOQUEO
+
+En la galería hay dos destinos: Escritorio y Bloqueo / suspensión.
+Comparten miniaturas y el botón Añadir fondos; cada destino conserva su
+propia elección. Elegir destino o miniatura no aplica cambios por sí solo.
+El botón indica Aplicar al escritorio o Aplicar al bloqueo.
+El escritorio conserva Rellenar/Ajustar. El bloqueo usa Rellenar.
+La elección de bloqueo aparece al bloquear o despertar; mientras el equipo
+está suspendido la pantalla permanece apagada.
+Selección del bloqueo: ~/.local/state/bruma/lock-wallpaper.json.
+Imagen preparada: ~/.local/state/bruma/lock-wallpaper.png, normalizada
+a PNG con lado máximo 3840×2160 para aceptar la misma colección local.
+Las selecciones se respaldan antes de reemplazar y sobreviven a actualizar
+dotfiles. El archivo original de la imagen no se modifica.
+El cargador de Hyprlock conserva la configuración base (autenticación,
+hora y contraseña) y cambia solo la ruta del fondo al iniciar el bloqueo.
+Si falta la imagen preparada se usa el lago nocturno predeterminado.
+Tras actualizar: cerrar la galería, ejecutar refresh-desktop.sh y abrirla
+de nuevo. Probar el bloqueo con Super+L.
+
+FASTFETCH Y POWERLEVEL10K
+Si se desea Fastfetch al abrir la terminal, ejecutar una vez:
+   python3 setup-zsh-fastfetch.py
+El script mueve una invocación simple existente antes del preámbulo de
+instant prompt en ~/.zshrc, la limita a terminales interactivas y comprueba
+que Fastfetch exista. Respalda .zshrc y valida con zsh -n antes de aplicar.
+No desactiva instant prompt ni silencia sus advertencias. Conserva aliases,
+PATH, NVM y plugins existentes. Si la estructura difiere, se detiene para
+revisión. Abrir una terminal nueva después de aplicarlo.
+
+CENTRO DE NOTIFICACIONES
+
+Instalar/migrar desde una terminal de Hyprland, previa autorización del
+paquete SwayNotificationCenter y sus dependencias oficiales de Fedora:
+   bash setup-notifications.sh
+El script comprueba si está instalado antes de usar sudo dnf, muestra
+la transacción, valida el tema y la configuración, respalda los cambios
+y cambia Mako por swaync.service solo en Hyprland.
+No desinstala Mako ni cambia Plasma/SDDM. Si el arranque del centro falla,
+restaura los archivos y reactiva el servicio anterior según su estado.
+Conserva el estado de No molestar al migrar. El historial anterior de
+Mako no se importa; el centro comienza con las notificaciones nuevas.
+Campana del panel: abrir/cerrar centro; contador actualizado por eventos.
+Clic derecho o Super+N: alternar No molestar.
+Super+Shift+N: abrir/cerrar centro. Esc o clic fuera: cerrar.
+Panel flotante de 400×680, limitado por el monitor, con lista desplazable,
+Limpiar todo, cierre individual y acciones de las aplicaciones.
+Caben aproximadamente ocho avisos compactos; texto largo, imágenes y
+pantallas pequeñas reducen esa cantidad. No se recorta el historial a ocho.
+Las notificaciones críticas conservan su tratamiento especial.
+Config: config/swaync/config.json y style.css (GTK4).
+Servicio: swaync.service nativo de Fedora, ligado a graphical-session.target.
+Drop-in Bruma restringido a Hyprland, con rutas de configuración explícitas
+y conflicto solo con bruma-mako. D-Bus y autostart usan la misma unidad.
+Mako se conserva en el repositorio como alternativa de recuperación.
+Pruebas sin enviar notificaciones reales: python3 test_notifications.py
+Fuentes revisadas: configuración y estilos upstream v0.12.6, y metadatos
+DNF Fedora/updates. No se ejecutan scripts externos descargados.
+
+WAYLAND NATIVO · CHROMIUM / ELECTRON
+
+Variable de compatibilidad ELECTRON_OZONE_PLATFORM_HINT=auto en
+config/uwsm/env-hyprland (esta sesión usa Hyprland Lua y UWSM; no utiliza
+hyprland.conf de sintaxis antigua). Electron 38+ ya selecciona Wayland
+en una sesión Wayland; las versiones recientes ignoran esta variable.
+chromium-flags.conf contiene UseOzonePlatform y ozone-platform=wayland.
+El wrapper de Chromium de Fedora no lee ese archivo: native-app.py lo
+conecta con CHROMIUM_USER_FLAGS y los lanzadores de Bruma. Combina las
+features y flags existentes de Fedora, sin reemplazar sus ajustes de vídeo.
+UseOzonePlatform se conserva por compatibilidad solicitada, aunque Ozone
+ya viene habilitado en Chromium/Electron modernos.
+
+Fuzzel usa launch-app → native-app.py para Chromium, Code/Insiders/Codium,
+Discord, Spotify, Postman y Obsidian conocidos. Para Flatpak, las opciones
+de socket/entorno van antes del ID y los flags Chromium después del ID,
+conservando el reenvío de URLs/archivos. Los permisos Wayland detectados
+ya estaban habilitados en Spotify/Postman/Obsidian. No se modifican
+overrides persistentes de Flatpak, archivos .desktop globales, perfiles,
+claves, extensiones ni ajustes de desarrollo. No se instala Discord.
+Los lanzadores de KDE y Xwayland para otras aplicaciones se conservan.
+Para una ejecución manual con flags Bruma se puede usar:
+   python3 ~/.config/bruma/bin/native-app.py code-insiders
+   python3 ~/.config/bruma/bin/native-app.py flatpak run com.spotify.Client
+Activar en la sesión actual:
+   bash ~/.config/bruma/bin/apply-native-wayland.sh
+Guardar el trabajo y cerrar por completo las aplicaciones objetivo antes
+de reabrirlas desde Super+Espacio. Abrir una terminal nueva para heredar
+CHROMIUM_USER_FLAGS actualizado. No se cierran procesos automáticamente.
+Verificar desde una terminal real de Hyprland:
+   python3 ~/.config/bruma/bin/verify-native-wayland.py
+Solo muestra clase de ventana y Wayland/Xwayland, sin títulos ni contenido.
+Pruebas sin abrir aplicaciones: python3 test_native_wayland.py
+Fuentes: https://www.electronjs.org/blog/electron-38-0
+https://www.electron.build/docs/migration/v27-runtime-changes/
+Además se revisaron el wrapper y chromium.conf locales de Fedora y los
+wrappers Flatpak instalados de Spotify/Obsidian.
+
+El popup de batería permanece abierto al pasar el cursor por él o perder
+el foco. Cerrar con su botón X o Escape; Brillo/Más opciones lo sustituyen
+por el menú elegido. No captura el teclado de forma exclusiva.

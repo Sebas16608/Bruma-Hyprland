@@ -1,0 +1,60 @@
+/* Bruma · GTK4. Los estilos estructurales predeterminados se conservan. */
+:root {
+  --cc-bg: rgba(32,32,39,0.98);
+  --noti-border-color: #494153;
+  --noti-bg: 40,40,49;
+  --noti-bg-alpha: 1;
+  --noti-bg-darker: #202027;
+  --noti-bg-hover: #363043;
+  --noti-bg-focus: #363043;
+  --noti-close-bg: #494153;
+  --noti-close-bg-hover: #675a82;
+  --text-color: #e8e5f0;
+  --text-color-disabled: #aaa2b7;
+  --bg-selected: #c4b5fd;
+  --notification-icon-size: 32px;
+  --notification-app-icon-size: 16px;
+  --notification-group-icon-size: 24px;
+  --border: 1px solid #494153;
+  --border-radius: 10px;
+  --notification-shadow: none;
+  --font-size-body: 12px;
+  --font-size-summary: 13px;
+}
+* { font-family: "Adwaita Sans", sans-serif; }
+.control-center {
+  background: rgba(32,32,39,0.98);
+  color: #e8e5f0;
+  border: 1px solid #494153;
+  border-radius: 14px;
+  padding: 6px;
+}
+.widget-title { margin: 4px 6px; padding: 6px; }
+.widget-title > label { font-size: 16px; font-weight: 600; }
+.widget-title button {
+  background: #363043;
+  color: #d8ccff;
+  border: 1px solid #494153;
+  border-radius: 8px;
+  padding: 5px 10px;
+  box-shadow: none;
+}
+.widget-title button:hover { background: #494153; }
+.widget-dnd { margin: 2px 6px 6px; padding: 6px; font-size: 13px; }
+.widget-dnd switch { background: #494153; border: none; box-shadow: none; }
+.widget-dnd switch:checked { background: #c4b5fd; }
+.widget-dnd switch slider { background: #e8e5f0; }
+.control-center .notification-background { padding: 3px 4px; }
+.control-center .notification-default-action { padding: 8px; }
+.notification .time { color: #aaa2b7; font-size: 10px; }
+.notification.critical { border-color: #f2b8b5; }
+.notification-action button { background: #363043; color: #d8ccff; }
+.close-button { background: #494153; color: #e8e5f0; }
+scrollbar.vertical { min-width: 7px; background: transparent; }
+scrollbar.vertical slider {
+  min-width: 5px;
+  min-height: 32px;
+  background: #675a82;
+  border-radius: 6px;
+}
+scrollbar.vertical slider:hover { background: #c4b5fd; }

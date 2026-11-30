@@ -1,5 +1,5 @@
 """Colección local de fondos y preferencias persistentes de Hyprpaper 0.8.x."""
-import datetime,hashlib,os,pathlib,re,shutil,subprocess,uuid
+import datetime,hashlib,json,os,pathlib,re,shutil,subprocess,uuid
 CONFIG=pathlib.Path(os.environ.get('XDG_CONFIG_HOME',pathlib.Path.home()/'.config'))
 STATE=pathlib.Path(os.environ.get('XDG_STATE_HOME',pathlib.Path.home()/'.local/state'))/'bruma'
 LIBRARY=CONFIG/'bruma/wallpapers'
@@ -44,3 +44,74 @@ def apply(path,fit):
         else:atomic_write(config,old)
         subprocess.run(['systemctl','--user','restart','bruma-wallpaper.service'],timeout=15,capture_output=True)
         raise RuntimeError('No se pudo aplicar el fondo. Se restauró la selección anterior; revisa bruma-wallpaper.service.')
+
+def current(target):
+    """Selecciones independientes; consultar no modifica preferencias."""
+    if target=='lock':
+        try:
+            data=json.loads((STATE/'lock-wallpaper.json').read_text())
+            return pathlib.Path(data['source']), 'cover'
+        except (OSError,ValueError,KeyError,TypeError):
+            return LIBRARY/'anime-lago-nocturno.png', 'cover'
+    if target!='desktop':raise ValueError('Destino no válido.')
+    config=STATE/'wallpaper.conf'
+    if not config.is_file():config=CONFIG/'hypr/hyprpaper.conf'
+    try:text=config.read_text()
+    except OSError:return None,'cover'
+    image=re.search(r'^\s*path\s*=\s*(.+?)\s*$',text,re.M)
+    fit=re.search(r'^\s*fit_mode\s*=\s*(cover|contain)\s*$',text,re.M)
+    return (pathlib.Path(os.path.expandvars(image[1])).expanduser() if image else None), (fit[1] if fit else 'cover')
+
+def encode_lock_image(source,destination):
+    # La galería ya usa GdkPixbuf: normalizar también JXL/WebP a PNG para Hyprlock.
+    import gi
+    gi.require_version('GdkPixbuf','2.0')
+    from gi.repository import GdkPixbuf
+    image=GdkPixbuf.Pixbuf.new_from_file_at_scale(str(source),3840,2160,True)
+    image.savev(str(destination),'png',[],[])
+
+def apply_lock(path):
+    path=pathlib.Path(path).resolve()
+    if not path.is_file() or path.suffix.lower() not in EXTENSIONS:
+        raise ValueError('La imagen seleccionada no existe o no es compatible.')
+    STATE.mkdir(parents=True,exist_ok=True,mode=0o700)
+    image=STATE/'lock-wallpaper.png';selection=STATE/'lock-wallpaper.json'
+    temporary=STATE/('.bruma-lock-'+uuid.uuid4().hex+'.png')
+    stamp=datetime.datetime.now().strftime('%Y%m%d-%H%M%S-%f')
+    backups={};committing=False
+    try:
+        encode_lock_image(path,temporary)
+        temporary.chmod(0o600)
+        if temporary.read_bytes()[:8]!=b'\x89PNG\r\n\x1a\n':
+            raise ValueError('No se pudo preparar la imagen del bloqueo.')
+        for file in (image,selection):
+            backup=STATE/(file.name+'.backup-'+stamp) if file.exists() else None
+            if backup:shutil.copy2(file,backup)
+            backups[file]=backup
+        committing=True
+        os.replace(temporary,image)
+        atomic_write(selection,json.dumps({'source':str(path)},ensure_ascii=False)+'\n')
+    except Exception:
+        if committing:
+            for file,backup in backups.items():
+                if backup:
+                    restore=STATE/('.bruma-restore-'+uuid.uuid4().hex)
+                    try:shutil.copy2(backup,restore);os.replace(restore,file)
+                    finally:restore.unlink(missing_ok=True)
+                else:file.unlink(missing_ok=True)
+        raise
+    finally:temporary.unlink(missing_ok=True)
+
+def lock_configuration(base):
+    """Modificar solo la ruta del fondo; conservar autenticación y widgets."""
+    image=STATE/'lock-wallpaper.png'
+    try:
+        with image.open('rb') as file:valid=file.read(8)==b'\x89PNG\r\n\x1a\n'
+    except OSError:valid=False
+    if not valid:return base
+    if any(c in str(image) for c in '\n\r#'):raise ValueError('Ruta de estado no compatible.')
+    block=re.search(r'(?m)^background\s*\{[^}]*\}',base)
+    if not block:raise ValueError('Falta el bloque de fondo en hyprlock.conf.')
+    replacement,count=re.subn(r'(?m)^(\s*path\s*=)[^\n]*',lambda m:m[1]+' '+str(image),block[0],count=1)
+    if count!=1:raise ValueError('Falta la ruta del fondo en hyprlock.conf.')
+    return base[:block.start()]+replacement+base[block.end():]

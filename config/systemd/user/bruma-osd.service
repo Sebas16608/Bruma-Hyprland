@@ -1,0 +1,18 @@
+[Unit]
+Description=Bruma volume and brightness indicators
+PartOf=graphical-session.target
+After=graphical-session.target
+ConditionEnvironment=XDG_CURRENT_DESKTOP=Hyprland
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/python3 %h/.config/bruma/bin/osd.py
+Restart=on-failure
+RestartSec=2
+RuntimeDirectory=bruma-osd
+RuntimeDirectoryMode=0700
+UMask=0077
+Slice=background-graphical.slice
+
+[Install]
+WantedBy=graphical-session.target

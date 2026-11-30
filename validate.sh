@@ -10,7 +10,7 @@ for file in [pathlib.Path('install.py'),*pathlib.Path('config/bruma/bin').glob('
 json.loads(pathlib.Path('config/waybar/config.jsonc').read_text())
 PYCHECK
 # La verificación de unidades requiere un user manager accesible y sus binarios.
-if command -v waybar >/dev/null && command -v hypridle >/dev/null && command -v hyprlock >/dev/null && command -v mako >/dev/null; then
+if command -v waybar >/dev/null && command -v hypridle >/dev/null && command -v hyprlock >/dev/null && command -v swaync >/dev/null; then
     fuzzel --config="$repo/config/fuzzel/fuzzel.ini" --check-config
     if systemctl --user show-environment >/dev/null 2>&1; then
         systemd-analyze --user verify config/systemd/user/*.service

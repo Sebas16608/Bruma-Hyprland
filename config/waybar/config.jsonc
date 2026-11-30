@@ -9,7 +9,8 @@
     "custom/launcher",
     "custom/shortcuts",
     "custom/workspace",
-    "custom/wallpapers"
+    "custom/wallpapers",
+    "custom/clipboard"
   ],
   "modules-center": [
     "clock"
@@ -38,10 +39,22 @@
     "on-click": "$HOME/.config/bruma/bin/desktop panel clock"
   },
   "custom/dnd": {
-    "exec": "$HOME/.config/bruma/bin/desktop dnd-status",
+    "exec": "swaync-client --subscribe-waybar",
     "return-type": "json",
-    "interval": 3,
-    "on-click": "$HOME/.config/bruma/bin/desktop panel dnd"
+    "format": "{icon} {text}",
+    "format-icons": {
+      "notification": "",
+      "none": "",
+      "dnd-notification": "",
+      "dnd-none": "",
+      "inhibited-notification": "",
+      "inhibited-none": "",
+      "dnd-inhibited-notification": "",
+      "dnd-inhibited-none": ""
+    },
+    "tooltip-format": "Notificaciones · clic para abrir · clic derecho: No molestar",
+    "on-click": "$HOME/.config/bruma/bin/desktop notifications",
+    "on-click-right": "$HOME/.config/bruma/bin/desktop dnd"
   },
   "network": {
     "format-wifi": "",
@@ -142,5 +155,10 @@
     "return-type": "json",
     "interval": 3,
     "on-click": "$HOME/.config/bruma/bin/desktop panel presentation"
+  },
+  "custom/clipboard": {
+    "format": "",
+    "tooltip-format": "Portapapeles · Super+Shift+V",
+    "on-click": "$HOME/.config/bruma/bin/desktop panel clipboard"
   }
 }

@@ -6,7 +6,10 @@ ConditionEnvironment=XDG_CURRENT_DESKTOP=Hyprland
 
 [Service]
 Type=exec
-ExecStart=/usr/bin/hyprlock --no-fade-in
+ExecStart=/usr/bin/python3 %h/.config/bruma/bin/lock-daemon.py
+RuntimeDirectory=bruma-lock
+RuntimeDirectoryMode=0700
+UMask=0077
 Restart=no
 RestartSec=2
 Slice=session-graphical.slice

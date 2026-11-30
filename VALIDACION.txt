@@ -205,3 +205,169 @@ COMPROBACIÓN PREVIA AL PRIMER COMMIT
 Validación Lua, Bash, Python y JSON correcta; suites test_install,
 test_adaptive, test_wallpapers, test_panel_menus y test_audio_popup pasan.
 Las confirmaciones gráficas del usuario constan en las secciones previas.
+
+SELECTOR DE PERFILES EN LA BATERÍA
+Detectados tuned y tuned-ppd 2.28.0 de Fedora. Mapeo existente: power-saver
+a powersave, balanced a balanced, performance a throughput-performance.
+No se modificó el mapeo ni se instaló power-profiles-daemon.
+Popup con consulta asíncrona, estado activo y botones por disponibilidad.
+Pruebas simuladas: consultar sin alterar, rechazar perfil no publicado,
+solicitar solo el perfil elegido y gestionar denegación de autorización.
+CSS GTK aceptado; Python analizado; Hyprland config ok.
+No se cambió el perfil de energía desde las herramientas.
+Pendiente comprobación en la sesión del usuario.
+
+COMPROBACIÓN REAL DEL SELECTOR DE ENERGÍA
+El usuario confirmó que el popup abre y muestra los tres perfiles.
+El perfil solo cambia al elegir uno; las herramientas no cambiaron el modo.
+
+PORTAPAPELES PREPARADO
+wl-clipboard instalado; cliphist no instalado. Consultados metadatos DNF:
+cliphist 0.7.0 disponible en el repositorio Fedora oficial. Código y opciones
+revisados contra v0.7.0, sin ejecutar scripts externos.
+Preparados atajo Super+Shift+V, botón en panel y unidad de usuario con
+RuntimeDirectory privado y observadores de texto/imágenes.
+Pruebas simuladas: exclusión de marca sensible, parser de entradas y
+restauración sin modificar bytes. Lua/Bash/Python/JSON válidos.
+Pendiente autorizar/instalar cliphist, probar binario con una base temporal,
+activar servicio y comprobar copia/recuperación en sesión real.
+
+PORTAPAPELES INSTALADO Y COMPROBADO
+cliphist-0.7.0-2.fc44.x86_64 instalado tras autorización del usuario.
+Los registros confirman el inicio de bruma-clipboard.service; existe su
+base de sesión privada. No se inspeccionó el contenido del historial real.
+Prueba con binario real y base temporal: texto e imagen recuperados sin
+cambios, eliminación y vaciado correctos. El usuario confirmó que
+Super+Shift+V abre el historial.
+
+YOUTUBE: COMPROBACIÓN DEL FOCO
+El usuario confirmó que K pausa y que Espacio vuelve a pausar tras hacer
+clic en la barra de progreso. No se añadió un atajo global de Espacio.
+
+SPECTACLE DESDE EL LANZADOR (2026-11-30)
+Detectado: entrada nativa org.kde.spectacle.desktop invoca Spectacle sin
+--edit-existing. Añadido prefijo privado de Fuzzel launch-app, que identifica
+Spectacle por DESKTOP_ENTRY_ID y abre el menú de capturas Bruma.
+Resto de aplicaciones conserva sus argumentos y lanzamiento con UWSM.
+Probado en entorno simulado sin capturar pantalla; Fuzzel acepta el prefijo,
+pruebas de tamaño adaptativo correctas. Archivos instalados con respaldo
+y reemplazo atómico. Pendiente prueba visual del usuario.
+Aviso adicional: hyprland-guiutils no instalado; versión 0.2.2 disponible
+en metadatos del COPR lionheartp/Hyprland ya habilitado. Instalación pendiente
+de autorización y ejecución con privilegios en terminal del usuario.
+
+FASTFETCH (2026-11-30)
+Fastfetch 2.68.1 ya instalado. No existía configuración personal.
+Diseño Bruma instalado en ~/.config/fastfetch/config.jsonc, con registro
+de instalación en ~/.local/state/bruma/backup-*-fastfetch.
+Ejecución con configuración explícita y con detección automática correcta,
+sin stderr ni errores de formato. No se añadieron comandos al inicio del
+shell ni se instalaron paquetes. La terminal/shell se detectarán desde la
+terminal real del usuario; el verificador de Codex usa un proceso Python.
+El usuario confirmó además que Dolphin funciona y se ve bien tras aplicar
+la apariencia anterior; decidió dejar los botones de Chromium como están.
+
+OSD Y FONDO DE BLOQUEO (2026-11-30)
+GTK3, layer-shell y Cairo comprobados como disponibles. Implementación
+eventual por socket local; teclado NONE y región de entrada vacía.
+Pruebas simuladas de los seis controles: comandos preservados, fallos
+de consulta visual no impiden los controles; porcentajes y silencio
+correctos, entradas mal formadas rechazadas y CSS aceptado.
+Hyprland devuelve config ok con los nuevos atajos. Siete archivos nuevos
+o modificados instalados con respaldo, hashes comprobados en manifiesto.
+Ajuste posterior explícito de integración Cairo instalado con nuevo respaldo.
+PNG de bloqueo comprobado en la ruta instalada. Opciones consultadas en
+la documentación de Hyprlock y ejemplo de v0.9.7 instalado.
+Pendiente prueba visual: sandbox deniega bus de usuario y conexión Wayland;
+el usuario debe ejecutar refresh-desktop.sh y probar teclas y Super+L.
+No se suspendió ni bloqueó la sesión desde las herramientas.
+
+GALERÍA CON DOS DESTINOS (2026-11-30)
+El usuario confirmó OSD y lago nocturno funcionando en la sesión real.
+Añadido selector Escritorio / Bloqueo-suspensión compartiendo colección.
+Pruebas de modelo: elecciones independientes, normalización aislada con
+fixtures PNG, backups de imagen/metadatos y rollback ante fallo de escritura.
+Verificado que el renderizado de Hyprlock cambia únicamente la ruta del
+fondo y conserva íntegros widgets y autenticación; fallback ante imagen
+ausente/corrupta. GTK dispone de los controles de selección utilizados.
+Pruebas de fondos y validación Hyprland correctas. Cuatro archivos nuevos
+o modificados instalados con respaldo backup-20261130-082322-176069.
+Pendiente recarga de unidades y prueba visual de galería, conversión GTK
+y siguiente bloqueo desde la sesión real; bus/Wayland bloqueados en sandbox.
+No se bloqueó la sesión ni se cambió ninguna imagen elegida desde Codex.
+
+FASTFETCH / INSTANT PROMPT (2026-11-30)
+Detectado Fastfetch al final de ~/.zshrc, después de instant prompt.
+Movido a un bloque condicionado a terminal interactiva antes del preámbulo.
+Diff limitado al bloque nuevo y eliminación de la invocación final;
+resto de configuración preservado. Transformación idempotente y sintaxis
+zsh -n correctas. Aplicado con respaldo privado backup-*-zsh-fastfetch.
+Inicio real de zsh -i en PTY: Fastfetch visible, prompt cargado sin aviso
+de salida durante inicialización. La sesión de prueba se cerró con exit.
+El usuario confirmó además que el selector de galería y ambos fondos
+funcionan correctamente en su sesión.
+
+CENTRO DE NOTIFICACIONES PREPARADO (2026-11-30)
+Mako 1.11 instalado; SwayNotificationCenter ausente. Repoquery con caché
+confirma 0.12.6-1.fc44 en updates y 0.12.5-1.fc44 en Fedora. Dependencias
+GTK4/libadwaita ya disponibles; gtk4-layer-shell faltante vendrá por DNF.
+Revisados archivos upstream v0.12.6: schema, configuración, cliente y CSS.
+Configuración Bruma preparada con título, limpiar, DND y lista desplazable;
+contador Waybar por suscripción sin sondeo. JSON y CSS GTK4 correctos.
+Pruebas del panel, instalador y recuperación de migración correctas.
+Hyprland config ok; unidades y prueba visual pendientes del paquete.
+La migración usa unidades de usuario y conserva DND; no inspecciona ni
+registra el contenido de las notificaciones. No importa el historial Mako.
+Pendiente autorización de instalación y ejecutar setup-notifications.sh
+fuera del sandbox (sudo/bus de sesión no disponibles aquí). No se cambiaron
+aún los archivos instalados ni el servicio activo de notificaciones.
+
+CORRECCIÓN DE ACTIVACIÓN FEDORA (2026-11-30)
+Paquete SwayNotificationCenter 0.12.6 ya instalado por el usuario.
+Registros muestran activación D-Bus de swaync.service concurrente con
+bruma-notifications.service; el conflicto canceló el arranque personalizado.
+El rollback restauró archivos pero Mako no pudo adquirir el nombre D-Bus
+porque la unidad nativa seguía activa. Corregido: eliminar unidad duplicada
+y usar exclusivamente swaync.service con un drop-in Bruma para Hyprland.
+La migración reconoce el servidor nativo existente, conserva DND y adapta
+la recuperación para volver al servidor que estaba activo. Ahora incluye
+el stderr real de los fallos de systemctl en el error mostrado.
+Pruebas de ambos escenarios de recuperación correctas, CSS y JSON válidos,
+instalador/adaptación y Hyprland correctos. Habilitación offline y rollback
+comprobados con enlace a la unidad nativa de Fedora.
+Pendiente ejecutar otra vez setup-notifications.sh (sin nueva instalación
+ni sudo si el paquete ya está presente) y confirmar el resultado visual.
+
+ACTIVACIÓN REAL CORREGIDA (2026-11-30)
+Tras repetir el script, journal de las 08:39:25 confirma swaync.service
+iniciado correctamente, con config.json y style.css personales de Bruma.
+Widgets title/dnd/notifications cargados. Drop-in instalado coincide con
+el repositorio, swaync habilitado apuntando a /usr/lib/systemd/user y
+bruma-mako deshabilitado. Pendiente confirmación visual de campana/lista
+y desplazamiento por el usuario; no se inspeccionaron sus mensajes.
+
+WAYLAND NATIVO PREPARADO E INSTALADO (2026-11-30)
+Chromium Fedora 157.0.8103.78, Code Insiders RPM; Spotify/Postman/Obsidian
+Flatpak detectados. Discord ausente. Revisados wrappers locales: Fedora
+usa CHROMIUM_USER_FLAGS y no lee chromium-flags.conf; los tres Flatpak
+ya exponen socket Wayland. No se añadieron permisos globales Flatpak.
+Añadida variable Electron auto a UWSM y lector de flags que preserva
+features de Fedora. Prefijo de Fuzzel y acceso de navegador conectados
+a native-app.py; flags Flatpak tras ID y antes de los marcadores @@.
+Pruebas: fusión sin perder features de vídeo, flags existentes, URLs,
+archivos con espacios, --, incógnito, Code, Flatpak y KDE sin flags nuevos.
+Bash/Python e Hyprland válidos. Archivo env-hyprland exporta Hint=auto y
+CHROMIUM_USER_FLAGS con backend Wayland y features esperadas.
+Siete archivos instalados coinciden con el repositorio, respaldos
+backup-20261130-084617-019950 y backup-20261130-084715-675725.
+Pendiente importar entorno de la sesión, reabrir aplicaciones y verificar
+xwayland=false desde Hyprland real. No se cerraron ventanas del usuario.
+El usuario confirmó además el centro de notificaciones funcionando.
+
+POPUP DE BATERÍA ESTABLE (2026-11-30)
+Retirados autocierre por focus-out y eventos enter/leave con temporizador,
+que podían cerrar el popup al navegar con foco por cursor. Se mantienen
+Escape, botón X y navegación explícita como formas de cerrar, con teclado
+ON_DEMAND. No se cambiaron acciones de perfiles ni consulta de batería.
+Sintaxis Python válida; instalación atómica con respaldo. Pendiente prueba
+visual al cerrar y volver a abrir el popup del panel.

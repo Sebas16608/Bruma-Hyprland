@@ -3,3 +3,18 @@ export GTK_THEME=Breeze-Dark
 export XCURSOR_THEME=breeze_cursors
 export XCURSOR_SIZE=24
 export HYPRCURSOR_SIZE=24
+
+# Qt/Kirigami usan la integración y los estilos ya instalados con Plasma.
+export QT_QPA_PLATFORMTHEME=kde
+export QT_STYLE_OVERRIDE=Breeze
+export QT_QUICK_CONTROLS_STYLE=org.kde.desktop
+
+# Compatibilidad con Electron anterior a 38/39; versiones nuevas lo ignoran.
+export ELECTRON_OZONE_PLATFORM_HINT=auto
+
+# El wrapper Fedora consume CHROMIUM_USER_FLAGS, no chromium-flags.conf.
+# Combinar con los defaults de Fedora en vez de perder sus ajustes de vídeo.
+if _bruma_chromium_flags=$(python3 "${XDG_CONFIG_HOME:-$HOME/.config}/bruma/bin/native-app.py" --chromium-env); then
+    export CHROMIUM_USER_FLAGS="$_bruma_chromium_flags"
+fi
+unset _bruma_chromium_flags

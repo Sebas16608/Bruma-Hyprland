@@ -1,6 +1,6 @@
 waybar
 fuzzel
-mako
+SwayNotificationCenter
 hyprlock
 hypridle
 slurp
@@ -12,3 +12,6 @@ spectacle
 fontawesome-6-free-fonts
 fontawesome-6-brands-fonts
 playerctl
+cliphist
+hyprland-guiutils
+fastfetch

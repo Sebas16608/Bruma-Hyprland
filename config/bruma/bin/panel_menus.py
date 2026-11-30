@@ -147,11 +147,7 @@ def presentation():
     elif action=='lock':desktop('lock')
 
 def dnd():
-    active='do-not-disturb' in call('makoctl','mode').splitlines()
-    choice=choose('Notificaciones',[(('Desactivar' if active else 'Activar')+' no molestar','toggle'),('Restaurar última notificación','restore'),('Descartar notificaciones visibles','dismiss')])
-    if choice=='toggle':call('makoctl','mode','-t','do-not-disturb')
-    elif choice=='restore':call('makoctl','restore')
-    elif choice=='dismiss':call('makoctl','dismiss','--all')
+    desktop('notifications')
 
 def shortcuts():
     text=(CONFIG/'bruma/ATAJOS.txt').read_text()
@@ -213,7 +209,9 @@ def session():
     elif action=='suspend':call('systemctl','suspend')
     elif action=='logout' and choose('¿Cerrar sesión?',[('Cancelar',None),('Cerrar sesión','yes')])=='yes':call('uwsm','stop')
 
-HANDLERS=dict(wifi=wifi,bluetooth=bluetooth,audio=lambda:launch('python3',BIN/'audio_popup.py'),**{'audio-output':audio_output},brightness=brightness,battery=battery,presentation=presentation,dnd=dnd,shortcuts=shortcuts,wallpapers=wallpapers,screenshot=screenshot,screens=screens,workspaces=workspaces,clock=clock,session=session)
+HANDLERS=dict(wifi=wifi,bluetooth=bluetooth,audio=lambda:launch('python3',BIN/'audio_popup.py'),**{'audio-output':audio_output},brightness=brightness,battery=lambda:launch('python3',BIN/'battery_popup.py'),presentation=presentation,dnd=dnd,shortcuts=shortcuts,wallpapers=wallpapers,screenshot=screenshot,screens=screens,workspaces=workspaces,clock=clock,session=session)
+HANDLERS['battery-options']=battery
+HANDLERS['clipboard']=lambda:launch('python3',BIN/'clipboard.py','menu')
 if __name__=='__main__':
     if len(sys.argv)>1 and sys.argv[1]=='presentation-status':
         active=presentation_active();print(json.dumps({'text':'\uf06e' if active else '\uf070','class':'active' if active else 'inactive','tooltip':'Presentación: evita el bloqueo por inactividad' if active else 'Bloqueo automático normal'}))
