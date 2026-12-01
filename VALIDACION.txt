@@ -420,3 +420,24 @@ volumen/brillo siguen pasando. Sin nuevas dependencias ni atajos.
 Dos archivos instalados con respaldo; lector instalado detecta ambos
 teclados y no emite cambio al iniciar. Pendiente reiniciar servicio y
 comprobar el aviso en la sesión real. No se alteró el estado de Bloq Num.
+
+CALENDARIO E INSTALADOR CURL (2026-12-01)
+Calendario: fondo #202027 y pintado explícito Gtk.render_background/frame,
+instalado con respaldo backup-20261201-084646-987540-calendar-background.
+Sintaxis y CSS GTK correctos; requiere cerrar/reabrir el popup.
+Instalador público install.sh: bootstrap HTTPS del repositorio conocido,
+checkout limpio con actualización ff-only, directorio configurable y ref
+de rama/tag. No ejecuta hooks de Git ni scripts de terceros descargados.
+Objetivo Fedora 44 tradicional, Hyprland 0.57.x/UWSM; instalación inicial
+fuera de Hyprland, servicios offline para el siguiente inicio de sesión.
+Lista RPM ampliada con binarios, GTK/Cairo, portales, fuentes y módulos Qt
+comprobados contra el sistema instalado. Solo instala paquetes faltantes
+y usa COPR lionheartp/Hyprland si ya está habilitado; DNF pide confirmación.
+Plan real ejecutado sin modificar el escritorio: todas las dependencias
+actuales están instaladas. Ayuda y sintaxis Bash correctas.
+Pruebas aisladas con comandos simulados: plan sin sudo, únicamente RPM
+faltantes, selección de repositorios, rechazo de instalación dentro de
+Hyprland, bootstrap descargado, rutas con espacios, conservación de
+checkout editado, opción Dolphin y guardia de Mako antiguo.
+No se ejecuta una instalación completa sobre el escritorio del usuario.
+La prueba sobre una máquina Fedora 44 nueva queda pendiente.

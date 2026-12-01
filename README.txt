@@ -36,7 +36,23 @@ config/uwsm/env-hyprland      Variables exclusivas de la sesión
 config/systemd/user/          Servicios de usuario
 config/xdg-desktop-portal/    Selección de portales exclusiva de Hyprland
 
-INSTALAR
+INSTALACIÓN AUTOMÁTICA CON CURL
+
+Guía completa: INSTALL.md. Ejecutar desde Plasma/GNOME/TTY, fuera de
+Hyprland, con usuario normal. Fedora 44 tradicional, Hyprland 0.57.x.
+
+  bruma_installer=$(mktemp)
+  curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/Sebas16608/Bruma-Hyprland/main/install.sh -o "$bruma_installer"
+  less "$bruma_installer"
+  bash "$bruma_installer"
+
+El instalador descarga el repositorio por HTTPS, comprueba dependencias,
+pide confirmación en DNF, valida la configuración, respalda los archivos
+y deja los servicios preparados para el siguiente inicio de Hyprland.
+Con --plan muestra el plan; --no-dolphin conserva las preferencias de
+Dolphin. No usa curl | bash ni añade repositorios automáticamente.
+
+INSTALACIÓN MANUAL
 
 Desde este directorio:
   python3 install.py plan
@@ -45,8 +61,8 @@ Desde este directorio:
   python3 install.py apply --activate
 
 El script de paquetes comprueba RPM antes de instalar y solicita sudo solo
-para paquetes faltantes. Usa Fedora, updates y el COPR lionheartp/Hyprland
-que debe estar habilitado previamente; no añade repositorios. DNF muestra
+para paquetes faltantes. Usa Fedora y updates; incluye el COPR lionheartp/Hyprland
+solo si ya está habilitado. No añade repositorios. DNF muestra
 la transacción antes de confirmarla.
 
 El instalador escribe sin sudo, respalda cada archivo que sustituye y usa
@@ -465,3 +481,7 @@ teclados nuevos cada dos segundos. No intercepta pulsaciones, no lee
 No cambia la configuración de Hyprland ni el funcionamiento de Bloq Num.
 Activar: systemctl --user restart bruma-osd.service
 Prueba aislada con LEDs ficticios: python3 test_numlock.py
+
+El calendario también usa fondo sólido grafito con pintado explícito
+GTK, igual que volumen y batería. Cerrar y reabrir desde el reloj para
+cargar el estilo nuevo.

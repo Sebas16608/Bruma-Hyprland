@@ -8,6 +8,7 @@ from pathlib import Path
 import subprocess
 
 import gi
+gi.require_foreign('cairo')
 gi.require_version('Gtk', '3.0')
 gi.require_version('Gdk', '3.0')
 gi.require_version('GtkLayerShell', '0.1')
@@ -17,7 +18,7 @@ import launcher
 MONTHS = ('enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre')
 WEEKDAYS = ('lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo')
 CSS = b'''
-window#bruma-calendar { background: rgba(32,32,39,0.98); color: #e8e5f0; border: 1px solid #494153; border-radius: 12px; }
+window#bruma-calendar { background: #202027; color: #e8e5f0; border: 1px solid #494153; border-radius: 12px; }
 #bruma-calendar label { color: #e8e5f0; font-size: 13px; }
 #bruma-calendar button { background: transparent; color: #e8e5f0; border: none; box-shadow: none; border-radius: 7px; padding: 4px; }
 #bruma-calendar button:hover { background: #363043; }
@@ -63,6 +64,7 @@ class CalendarPopup(Gtk.Window):
         self.set_app_paintable(True)
         visual = self.get_screen().get_rgba_visual()
         if visual: self.set_visual(visual)
+        self.connect('draw', self.draw_background)
         provider = Gtk.CssProvider(); provider.load_from_data(CSS)
         Gtk.StyleContext.add_provider_for_screen(self.get_screen(), provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
@@ -96,6 +98,13 @@ class CalendarPopup(Gtk.Window):
         self.connect('destroy', self.closed)
         self.render(); self.refresh()
         self.timer = GLib.timeout_add_seconds(30, self.refresh)
+
+    def draw_background(self, _, context):
+        style = self.get_style_context()
+        width, height = self.get_allocated_width(), self.get_allocated_height()
+        Gtk.render_background(style, context, 0, 0, width, height)
+        Gtk.render_frame(style, context, 0, 0, width, height)
+        return False
 
     def render(self):
         self.heading.set_text(f'{MONTHS[self.month-1].capitalize()} {self.year}')
