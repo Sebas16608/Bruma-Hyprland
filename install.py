@@ -4,7 +4,7 @@ import argparse, datetime, hashlib, json, os, pathlib, shutil, subprocess, sys, 
 ROOT = pathlib.Path(__file__).resolve().parent
 CONFIG = pathlib.Path(os.environ.get("XDG_CONFIG_HOME", pathlib.Path.home()/".config"))
 STATE = pathlib.Path(os.environ.get("XDG_STATE_HOME", pathlib.Path.home()/".local/state"))/"bruma"
-SERVICES = ["bruma-"+s+".service" for s in ("waybar", "idle", "polkit", "wallpaper", "clipboard", "theme", "osd")] + ["swaync.service"]
+SERVICES = ["bruma-"+s+".service" for s in ("waybar", "idle", "polkit", "wallpaper", "clipboard", "theme", "osd", "dock")] + ["swaync.service"]
 COMMANDS = "Hyprland hyprctl uwsm hyprpaper spectacle playerctl waybar fuzzel swaync swaync-client hyprlock hypridle kitty grim slurp wpctl brightnessctl jq wl-copy wl-paste cliphist notify-send dolphin blueman-manager pavucontrol nmtui nmcli bluetoothctl pactl systemd-inhibit xdg-user-dir xdg-settings less".split()
 
 def lexists(p): return os.path.lexists(p)
@@ -128,18 +128,21 @@ def rollback(folder, offline=False):
     data["status"]="restored";save_manifest(folder,data)
     print("Restauración completada; se conservaron los respaldos.")
 
-parser=argparse.ArgumentParser(description=__doc__)
-parser.add_argument("action",choices=["plan","apply","rollback"])
-parser.add_argument("backup",nargs="?",type=pathlib.Path)
-parser.add_argument("--activate",action="store_true",help="Habilitar servicios para la próxima sesión, sin arrancarlos ahora")
-parser.add_argument("--offline",action="store_true",help="Gestionar enlaces de habilitación sin acceder al bus; restaurar solo fuera de Hyprland")
-args=parser.parse_args()
-if args.action=="plan":
-    print("Destino:", CONFIG, "\nRespaldos:", STATE)
-    print("Faltan comandos:", ", ".join(missing()) or "ninguno")
-    for src in sources():
-        dst=CONFIG/src.relative_to(ROOT/"config")
-        print("RESPALDAR Y ESCRIBIR" if lexists(dst) else "CREAR",dst)
-elif args.action=="apply": apply(args.activate,args.offline)
-elif args.backup: rollback(args.backup,args.offline)
-else:parser.error("rollback necesita la ruta del respaldo")
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action",choices=["plan","apply","rollback"])
+    parser.add_argument("backup",nargs="?",type=pathlib.Path)
+    parser.add_argument("--activate",action="store_true",help="Habilitar servicios para la próxima sesión, sin arrancarlos ahora")
+    parser.add_argument("--offline",action="store_true",help="Gestionar enlaces de habilitación sin acceder al bus; restaurar solo fuera de Hyprland")
+    args=parser.parse_args()
+    if args.action=="plan":
+        print("Destino:", CONFIG, "\nRespaldos:", STATE)
+        print("Faltan comandos:", ", ".join(missing()) or "ninguno")
+        for src in sources():
+            dst=CONFIG/src.relative_to(ROOT/"config")
+            print("RESPALDAR Y ESCRIBIR" if lexists(dst) else "CREAR",dst)
+    elif args.action=="apply": apply(args.activate,args.offline)
+    elif args.backup: rollback(args.backup,args.offline)
+    else:parser.error("rollback necesita la ruta del respaldo")
+
+if __name__ == "__main__": main()

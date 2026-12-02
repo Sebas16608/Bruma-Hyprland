@@ -1,0 +1,73 @@
+Ajustes, presentación, tapa y diagnóstico
+========================================
+
+Abrir Ajustes Bruma: engranaje del panel o Super + coma.
+  ~/.config/bruma/bin/desktop settings
+
+Escritorio: fondos de escritorio/bloqueo, esquinas, separación, opacidad de
+ventanas sin foco y animaciones. Aplicar guarda las preferencias; restablecer
+solo modifica los controles hasta que pulses Aplicar. Si falla Hyprland, se
+restauran los archivos y el aspecto anterior. Las ventanas activas son opacas.
+Los ajustes manuales de hypr/local.lua mantienen la última palabra al recargar.
+
+Pantallas: abre los ajustes existentes con confirmación de resolución y ofrece
+el control de tapa. Conexiones reúne Wi-Fi, Bluetooth, sonido, brillo y avisos.
+Energía reúne perfiles, presentación y bloqueo. Diagnóstico muestra el estado
+de componentes sin reparar ni modificar ajustes.
+
+Presentación
+------------
+El ojo del panel y Ajustes permiten iniciar/detener bruma-presentation.service.
+Mantiene inhibiciones idle y sleep mientras está activo. Su inhibidor propio
+bruma-presentation de SwayNC oculta avisos sin borrar el historial ni cambiar
+No molestar. Se retira al terminar y también al detener la sesión. Las demás
+inhibiciones de SwayNC se conservan. Se puede bloquear manualmente.
+Desactiva presentación antes de suspender; no se inicia automáticamente ni
+detecta reuniones por su cuenta.
+
+Laptop y monitor externo
+-----------------------
+bruma-dock.service corre únicamente en Hyprland y revisa cada segundo la tapa
+ACPI y las salidas del compositor. Si la tapa está cerrada y hay un externo
+habilitado, obtiene de logind un descriptor Inhibit(handle-lid-switch). Solo
+después desactiva temporalmente el panel interno. Abrir la tapa, desconectar
+el externo, desactivar la opción o detener el servicio restaura el modo, escala,
+posición y transformación del panel interno. No modifica las preferencias de
+monitores persistentes ni archivos globales de logind. Las pantallas en reposo
+DPMS siguen considerándose conectadas. Si no hay sensor o logind deniega la
+inhibición, el panel interno se conserva.
+
+Sin monitor externo, logind mantiene su comportamiento normal de tapa. No se
+ha alterado KDE, SDDM, el touchpad ni el comportamiento en otras sesiones.
+No hay cambios de resolución automáticos: siguen usándose los modos confirmados
+por el usuario. El cambio físico de tapa y la reconexión requieren verificación
+en el hardware del usuario; las pruebas automatizadas simulan esos estados.
+
+Diagnóstico
+-----------
+  ~/.config/bruma/bin/bruma-doctor
+  ~/.config/bruma/bin/bruma-doctor --json
+También disponible con desktop doctor y en Ajustes > Diagnóstico.
+Comprueba comandos, versión/sintaxis de Hyprland, acceso IPC, servicios, audio,
+portal y sensor. Un aviso de bus/socket inaccesible debe repetirse desde una
+terminal de Hyprland. No registra redes, claves, ventanas, historial ni tokens.
+Código de salida 1 si hay errores; 0 para resultados correctos o solo avisos.
+
+Instalar esta actualización, sin instalar paquetes
+-------------------------------------------------
+  python3 setup-desktop-features.py --plan
+  python3 setup-desktop-features.py
+  bash ~/.config/bruma/bin/refresh-desktop.sh
+
+Instala solo archivos de estas funciones y habilita bruma-dock para la sesión.
+Usa el respaldo y manifiesto de install.py para permitir rollback. No reemplaza
+la paleta de Dolphin ni activa la transición de fondos pendiente. Las pruebas
+de instalación, preferencias y tapa se ejecutan sin usar sudo ni cambiar el
+estado del hardware.
+
+  python3 test_desktop_features.py
+  python3 test_install.py
+  python3 test_panel_menus.py
+  bash validate.sh
+
+No se añadió soporte de Fedora 45 en esta actualización.

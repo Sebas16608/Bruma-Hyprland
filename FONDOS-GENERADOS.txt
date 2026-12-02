@@ -1,7 +1,33 @@
-Generados con la herramienta integrada image_gen; dos ilustraciones originales.
+Generados con la herramienta integrada image_gen; colección de ilustraciones originales.
 
 1. config/bruma/wallpapers/anime-pueblo-lavanda.png
 Use case: stylized-concept. Asset type: wide desktop wallpaper, landscape 16:9, 2560x1440 if possible. Create an original anime background illustration of a peaceful Japanese hillside town at blue hour, distant mountains and a small railway station, delicate hand-painted cel animation look, elegant dark indigo, graphite and muted lavender palette coordinated with a minimalist dark Linux desktop. Calm expansive composition with generous quiet sky, a few warm amber windows, refined detailed foreground, no characters, no writing, no UI, no logos, no watermarks. Beautiful cinematic atmosphere, restrained saturation, useful as an everyday coding wallpaper.
 
 2. config/bruma/wallpapers/anime-lago-nocturno.png
 Use case: stylized-concept. Asset type: wide desktop wallpaper, landscape 16:9, 2560x1440 if possible. Create an original anime background illustration of a tranquil lakeside shrine under a starry night sky with faint lavender clouds and distant mountain silhouettes reflected in still water. Hand-painted cel animation scenery, modern elegant atmospheric artwork in dark graphite, midnight blue and muted lavender, subtle warm lantern light, spacious uncluttered composition suitable for a minimalist coding desktop. No people, no text, no UI, no logos, no watermarks.
+
+3–5. Paisajes añadidos el 2026-12-02 con image_gen integrada:
+  config/bruma/wallpapers/anime-costa-crepusculo.png
+  config/bruma/wallpapers/anime-lago-volcanes.png
+  config/bruma/wallpapers/anime-valle-ferrocarril.png
+Prompts completos: FONDOS-PAISAJES-2026-12-02.json.
+Las dimensiones reales se conservan en los archivos; no se reescalaron.
+
+6–8. Chicas anime añadidas el 2026-12-02 con image_gen integrada:
+  config/bruma/wallpapers/anime-chica-balcon.png
+  config/bruma/wallpapers/anime-chica-lago.png
+  config/bruma/wallpapers/anime-chica-escritorio.png
+Prompts completos: FONDOS-CHICAS-ANIME-2026-12-02.json.
+
+9–12. Diseños variados añadidos el 2026-12-02 con image_gen integrada:
+  config/bruma/wallpapers/anime-neon-lluvia.png
+  config/bruma/wallpapers/anime-jardin-tinta.png
+  config/bruma/wallpapers/anime-tren-nocturno.png
+  config/bruma/wallpapers/anime-luna-santuario.png
+Prompts completos: FONDOS-ANIME-VARIADOS-2026-12-02.json.
+
+13–15. Contraluces inspirados en ondo6.jpg del usuario, 2026-12-02:
+  config/bruma/wallpapers/anime-colina-ultimo-sol.png
+  config/bruma/wallpapers/anime-costa-viento.png
+  config/bruma/wallpapers/anime-anden-crepusculo.png
+Generación con image_gen integrada. Prompts: FONDOS-CONTRALUZ-2026-12-02.json.

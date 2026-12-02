@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 case "${1:-help}" in
+ settings) exec uwsm app -- python3 "$(dirname "$0")/settings.py" ;;
+ doctor) shift; exec python3 "$(dirname "$0")/doctor.py" "$@" ;;
  feedback) shift; exec python3 "$(dirname "$0")/feedback.py" "$@" ;;
  files) shift; exec uwsm app -- env QT_QPA_PLATFORMTHEME=kde QT_STYLE_OVERRIDE=Breeze QT_QUICK_CONTROLS_STYLE=org.kde.desktop dolphin --new-window "$@" ;;
  panel) shift; exec uwsm app -- python3 "$(dirname "$0")/panel_menus.py" "$@" ;;

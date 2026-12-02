@@ -1,4 +1,4 @@
-"""Colección local de fondos y preferencias persistentes de Hyprpaper 0.8.x."""
+"""Fondos persistentes: transición circular con awww y respaldo Hyprpaper."""
 import datetime,hashlib,json,os,pathlib,re,shutil,subprocess,uuid
 CONFIG=pathlib.Path(os.environ.get('XDG_CONFIG_HOME',pathlib.Path.home()/'.config'))
 STATE=pathlib.Path(os.environ.get('XDG_STATE_HOME',pathlib.Path.home()/'.local/state'))/'bruma'
@@ -33,16 +33,44 @@ def atomic_write(path,text):
     try:tmp.write_text(text);os.replace(tmp,path)
     finally:tmp.unlink(missing_ok=True)
 
+def animated_backend():
+    return bool(shutil.which('awww') and shutil.which('awww-daemon'))
+
+def animated_command(path,fit,animate=True):
+    # Normalizar JXL solo para el motor: awww no admite este formato.
+    path=pathlib.Path(path).resolve()
+    if path.suffix.lower()=='.jxl':
+        STATE.mkdir(parents=True,exist_ok=True,mode=0o700)
+        digest=hashlib.sha256(path.read_bytes()).hexdigest()
+        normalized=STATE/('desktop-'+digest+'.png')
+        if not normalized.exists():
+            temporary=STATE/('.bruma-image-'+uuid.uuid4().hex+'.png')
+            try:
+                encode_lock_image(path,temporary)
+                temporary.chmod(0o600);os.replace(temporary,normalized)
+            finally:temporary.unlink(missing_ok=True)
+        path=normalized
+    return ['awww','img','--namespace','bruma','--resize',{'cover':'crop','contain':'fit'}[fit],
+            '--fill-color','17171e','--transition-type','grow' if animate else 'none',
+            '--transition-pos','0.5,0.5','--transition-duration','0.65',
+            '--transition-fps','60','--transition-bezier','0.22,1,0.36,1',str(path)]
+
 def apply(path,fit):
     text=render(path,fit);STATE.mkdir(parents=True,exist_ok=True,mode=0o700)
+    previous,previous_fit=current('desktop');animated=animated_backend()
     config=STATE/'wallpaper.conf';old=config.read_text() if config.exists() else None
     if old is not None:shutil.copy2(config,STATE/('wallpaper.conf.backup-'+datetime.datetime.now().strftime('%Y%m%d-%H%M%S-%f')))
     atomic_write(config,text)
-    try:subprocess.run(['systemctl','--user','restart','bruma-wallpaper.service'],check=True,timeout=15,capture_output=True,text=True)
+    try:
+        command=animated_command(path,fit) if animated else ['systemctl','--user','restart','bruma-wallpaper.service']
+        subprocess.run(command,check=True,timeout=15,capture_output=True,text=True)
     except Exception:
         if old is None:config.unlink(missing_ok=True)
         else:atomic_write(config,old)
-        subprocess.run(['systemctl','--user','restart','bruma-wallpaper.service'],timeout=15,capture_output=True)
+        try:
+            command=animated_command(previous,previous_fit,False) if animated and previous and previous.is_file() else ['systemctl','--user','restart','bruma-wallpaper.service']
+            subprocess.run(command,timeout=15,capture_output=True)
+        except (OSError,subprocess.SubprocessError):pass
         raise RuntimeError('No se pudo aplicar el fondo. Se restauró la selección anterior; revisa bruma-wallpaper.service.')
 
 def current(target):

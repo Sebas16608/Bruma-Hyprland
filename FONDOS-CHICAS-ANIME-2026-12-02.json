@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-02",
+  "tool": "image_gen integrada",
+  "assets": [
+    {
+      "file": "config/bruma/wallpapers/anime-chica-balcon.png",
+      "prompt": "Use case: illustration-story. Asset type: original anime desktop wallpaper, wide 16:9. Primary request: a beautiful adult anime woman in her mid twenties on a cozy rooftop balcony overlooking a vast city at sunset turning into starry night. Subject clearly visible with expressive face and long dark hair gently moved by wind, wearing a modest casual cream sweater and dark trousers, holding a cup of tea and gazing thoughtfully over the city. Composition: character in the right third, expansive richly painted skyline and sky on the left, never a plain silhouette. Style: polished cinematic 2D anime key visual with delicate clean linework, beautiful cel shading, very detailed painted background, luminous peach, magenta and violet clouds, deep indigo buildings, amber lights. Calm nostalgic everyday atmosphere that matches a lavender dark Linux desktop. Fully clothed, nonsexual. No text, no logos, no watermark, no desktop UI, no collage. A fresh original character, not an existing franchise character."
+    },
+    {
+      "file": "config/bruma/wallpapers/anime-chica-lago.png",
+      "prompt": "Use case: illustration-story. Asset type: original anime desktop wallpaper, wide 16:9. Primary request: an adult anime woman in her mid twenties sitting on a wooden lakeside bench at blue hour, a peaceful lake and majestic volcanic mountain silhouettes behind her. She has long auburn hair, a softly smiling expressive face, and wears a modest lavender cardigan over a white top and long dark jeans, fully clothed. A small satchel rests beside her. Composition: character in the left third, atmospheric landscape and reflected sky occupy the rest, visible face looking gently toward the viewer, not a silhouette. Beautiful polished 2D anime illustration with crisp graceful linework, painterly scenery, luminous pink clouds, indigo water, distant warm village lights and a few foreground flowers. Gentle cinematic lighting and cozy peaceful mood. Original character, no existing franchise, no sexualization, no text, no logos, no watermark, no UI or collage."
+    },
+    {
+      "file": "config/bruma/wallpapers/anime-chica-escritorio.png",
+      "prompt": "Use case: illustration-story. Asset type: original anime desktop wallpaper, wide 16:9. Primary request: an adult anime woman software developer in her mid twenties at a cozy desk beside a large window overlooking a glowing city and mountains at twilight. She has shoulder-length copper red hair and warm amber eyes, wearing a modest loose dark lavender sweatshirt and long trousers. She turns from her keyboard to look toward the viewer with a gentle relaxed expression. Medium-wide view shows her upper body and a tasteful workstation with one monitor showing abstract blurred colored blocks with no legible writing, a small houseplant and mug. Polished cinematic 2D anime key art, crisp expressive character linework and detailed hand-painted background, warm desk lamp mixed with violet and blue window light, cozy modern personal atmosphere similar to classic anime computer-room wallpapers. Fully clothed, nonsexual, original adult character. No text, no brand marks, no watermarks, no UI overlay, no collage."
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import gi
 gi.require_version('Gtk','3.0')
 from gi.repository import Gtk,GdkPixbuf,Pango,GLib
 import wallpaper_model as wallpapers
+import wallpaper_delete as removal
 CONFIG=pathlib.Path(os.environ.get('XDG_CONFIG_HOME',pathlib.Path.home()/'.config'))
 
 def error(parent,message):
@@ -54,6 +55,10 @@ class Wallpapers(Gtk.Window):
         self.selection=Gtk.Label(label='Selecciona una miniatura.',xalign=0);self.selection.set_ellipsize(Pango.EllipsizeMode.MIDDLE);box.pack_start(self.selection,False,False,0)
         row=Gtk.Box(spacing=10);box.pack_start(row,False,False,0)
         self.fit=Gtk.ComboBoxText();self.fit.append('cover','Rellenar · recorta los bordes');self.fit.append('contain','Ajustar · imagen completa');self.fit.set_active_id('cover');row.pack_start(self.fit,True,True,0)
+        self.delete_button=Gtk.Button.new_from_icon_name('user-trash-symbolic',Gtk.IconSize.BUTTON)
+        self.delete_button.set_label('Eliminar');self.delete_button.set_always_show_image(True)
+        self.delete_button.get_style_context().add_class('destructive-action');self.delete_button.connect('clicked',self.delete_image)
+        row.pack_start(self.delete_button,False,False,0)
         self.apply_button=Gtk.Button(label='Aplicar fondo');self.apply_button.connect('clicked',self.apply);row.pack_end(self.apply_button,False,False,0)
         self.status=Gtk.Label(label='Elige una imagen y aplícala en todas tus pantallas.',xalign=0);self.status.set_line_wrap(True);box.pack_start(self.status,False,False,0)
         self.files=[]
@@ -81,6 +86,9 @@ class Wallpapers(Gtk.Window):
 
     def selected(self,*_):
         path=self.selected_path();self.apply_button.set_sensitive(path is not None)
+        reason=removal.unavailable(path)
+        self.delete_button.set_sensitive(reason is None)
+        self.delete_button.set_tooltip_text(reason or 'Enviar la copia seleccionada a la papelera')
         self.selection.set_text(path.name if path else 'Selecciona una miniatura.')
 
     def refresh(self,select=None):
@@ -118,6 +126,22 @@ class Wallpapers(Gtk.Window):
             except Exception as exception:error(self,exception)
         chooser.destroy()
 
+    def delete_image(self,*_):
+        path=self.selected_path()
+        reason=removal.unavailable(path)
+        if reason:error(self,reason);return
+        dialog=Gtk.MessageDialog(transient_for=self,modal=True,message_type=Gtk.MessageType.QUESTION,
+            buttons=Gtk.ButtonsType.NONE,text='¿Eliminar esta imagen de la galería?')
+        dialog.format_secondary_text(path.name+'\nSe enviará esta copia a la papelera. Los archivos fuera de la galería se conservan.')
+        dialog.add_buttons('Cancelar',Gtk.ResponseType.CANCEL,'Mover a la papelera',Gtk.ResponseType.ACCEPT)
+        dialog.set_default_response(Gtk.ResponseType.CANCEL)
+        response=dialog.run();dialog.destroy()
+        if response!=Gtk.ResponseType.ACCEPT:return
+        try:
+            removal.trash(path)
+            self.refresh();self.status.set_text('Imagen enviada a la papelera. Puedes recuperarla desde Dolphin.')
+        except Exception as exception:error(self,exception)
+
     def apply(self,*_):
         path=self.selected_path()
         if not path:return
@@ -128,6 +152,7 @@ class Wallpapers(Gtk.Window):
             else:
                 wallpapers.apply(path,self.fit.get_active_id())
                 self.status.set_text('Fondo del escritorio aplicado. El fondo de bloqueo se conserva.')
+            self.selected()
         except Exception as exception:error(self,exception)
 
 if __name__=='__main__':

@@ -142,7 +142,7 @@ def presentation_active():return subprocess.run(['systemctl','--user','is-active
 
 def presentation():
     active=presentation_active()
-    action=choose('Presentación',[(('Activado: no bloquear por inactividad' if active else 'Desactivado: bloqueo automático normal'),None),(('Desactivar' if active else 'Activar')+' modo presentación','toggle'),('Bloquear ahora','lock')])
+    action=choose('Presentación',[(('Activado: sin suspensión ni avisos emergentes' if active else 'Desactivado: energía y avisos normales'),None),(('Desactivar' if active else 'Activar')+' modo presentación','toggle'),('Bloquear ahora','lock')])
     if action=='toggle':call('systemctl','--user','stop' if active else 'start','bruma-presentation.service')
     elif action=='lock':desktop('lock')
 
@@ -213,7 +213,7 @@ HANDLERS['battery-options']=battery
 HANDLERS['clipboard']=lambda:launch('python3',BIN/'clipboard.py','menu')
 if __name__=='__main__':
     if len(sys.argv)>1 and sys.argv[1]=='presentation-status':
-        active=presentation_active();print(json.dumps({'text':'\uf06e' if active else '\uf070','class':'active' if active else 'inactive','tooltip':'Presentación: evita el bloqueo por inactividad' if active else 'Bloqueo automático normal'}))
+        active=presentation_active();print(json.dumps({'text':'\uf06e' if active else '\uf070','class':'active' if active else 'inactive','tooltip':'Presentación: sin suspensión ni avisos emergentes' if active else 'Energía y avisos normales'}))
     else:
         try:HANDLERS[sys.argv[1]]()
         except (RuntimeError,OSError,ValueError,subprocess.SubprocessError) as error:notify('No se pudo completar: '+str(error)[:200])

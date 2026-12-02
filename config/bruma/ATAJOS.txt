@@ -1,4 +1,5 @@
 BRUMA · SUPER = tecla Windows
+Super + ,                 Centro de ajustes Bruma
 
 Super + Enter             Terminal
 Super + Espacio           Aplicaciones
@@ -42,8 +43,9 @@ YouTube: Espacio          Pausa con el reproductor enfocado; K también pausa
 Barra: campana abre notificaciones; clic derecho alterna No molestar.
 El ojo activa modo presentación.
 Cámara captura región; botón de encendido abre menú de sesión.
-El modo presentación evita bloqueo por inactividad: desactívalo al terminar.
-No impide el bloqueo manual ni al suspender.
+El modo presentación evita bloqueo por inactividad y suspensión, y oculta avisos.
+Desactívalo al terminar o antes de suspender; puedes bloquear manualmente.
+No molestar conserva tu elección al terminar presentación.
 Todos los botones propios del panel abren menús flotantes.
 Red: redes Wi-Fi. Bluetooth: dispositivos. Volumen: niveles y salida.
 Batería: carga, salud y acciones. Reloj: calendario. Brillo: niveles.

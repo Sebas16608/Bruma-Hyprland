@@ -22,3 +22,9 @@ hl.animation({ leaf = "global", enabled = true, speed = 3, bezier = "bruma" })
 hl.animation({ leaf = "windows", enabled = true, speed = 3, bezier = "bruma", style = "popin 98%" })
 hl.animation({ leaf = "workspaces", enabled = true, speed = 2.5, bezier = "bruma", style = "fade" })
 hl.animation({ leaf = "border", enabled = false })
+
+-- Preferencias gráficas; local.lua conserva la última palabra.
+local state = os.getenv("XDG_STATE_HOME") or (os.getenv("HOME") .. "/.local/state")
+local path = state .. "/bruma/appearance.lua"
+local file = io.open(path, "r")
+if file then file:close(); dofile(path) end

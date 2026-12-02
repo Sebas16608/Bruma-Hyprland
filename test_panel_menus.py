@@ -39,7 +39,8 @@ menus.screens();assert applied[0]['mode']=='preferred' and applied[-1]['mode']==
 print('PASS: resolución anterior restaurada al no confirmar')
 # Cada botón propio abre su menú; teclado y número de escritorio son adyacentes.
 b=json.loads((root/'config/waybar/config.jsonc').read_text())
-assert b['modules-left'][1:3]==['custom/shortcuts','custom/workspace']
+shortcut=b['modules-left'].index('custom/shortcuts')
+assert b['modules-left'][shortcut:shortcut+2]==['custom/shortcuts','custom/workspace']
 for module in b['modules-left']+b['modules-center']+b['modules-right']:
  if module=='tray':continue
  assert 'on-click' in b[module]

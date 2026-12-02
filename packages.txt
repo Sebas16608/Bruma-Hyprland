@@ -6,6 +6,7 @@ SwayNotificationCenter
 hyprlock
 hypridle
 hyprpaper
+awww
 hyprland-guiutils
 kitty
 grim

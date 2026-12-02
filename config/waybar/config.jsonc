@@ -7,17 +7,18 @@
   "fixed-center": true,
   "modules-left": [
     "custom/launcher",
+    "custom/settings",
     "custom/shortcuts",
     "custom/workspace",
     "custom/wallpapers",
-    "custom/clipboard"
+    "custom/clipboard",
+    "custom/displays",
+    "custom/screenshot"
   ],
   "modules-center": [
     "clock"
   ],
   "modules-right": [
-    "custom/displays",
-    "custom/screenshot",
     "custom/dnd",
     "custom/presentation",
     "network",
@@ -160,5 +161,10 @@
     "format": "",
     "tooltip-format": "Portapapeles · Super+Shift+V",
     "on-click": "$HOME/.config/bruma/bin/desktop panel clipboard"
+  },
+  "custom/settings": {
+    "format": "",
+    "tooltip-format": "Ajustes Bruma · Super+,",
+    "on-click": "$HOME/.config/bruma/bin/desktop settings"
   }
 }

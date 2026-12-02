@@ -1,6 +1,6 @@
 # Avisos de terceros
 
-La licencia general de Bruma es **GPL-3.0-or-later**, según el aviso del README
+La licencia general de Bruma es **GPL-3.0-or-later**, según el aviso de COPYING
 y el texto completo incluido en [LICENSE](LICENSE). Los archivos con una
 licencia propia conservan sus términos y créditos.
 
@@ -27,6 +27,12 @@ Titulares indicados en la paleta original:
 
 ## Fondos incluidos
 
-Los dos fondos de `config/bruma/wallpapers/` se generaron para Bruma con
+Los fondos de la raíz de `config/bruma/wallpapers/` se generaron para Bruma con
 la herramienta de generación de imágenes. Su procedencia y los prompts
 están documentados en `FONDOS-GENERADOS.txt`.
+
+Las imágenes de `config/bruma/wallpapers/comunidad/` fueron proporcionadas por
+el usuario desde su carpeta `Imágenes/Bruma-fondos`. No son los fondos generados
+para Bruma. Su autoría y licencia original no fueron proporcionadas; no se les
+atribuye automáticamente la licencia GPL del código. Los hashes de sus nombres
+permiten identificarlas sin incluir rutas personales en el repositorio.

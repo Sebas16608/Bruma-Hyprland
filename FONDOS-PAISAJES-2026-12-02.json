@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-02",
+  "tool": "image_gen integrada",
+  "purpose": "Paisajes originales para Bruma; generación nueva, sin modificar los fondos del usuario.",
+  "assets": [
+    {
+      "file": "config/bruma/wallpapers/anime-costa-crepusculo.png",
+      "prompt": "Use case: stylized-concept. Asset type: original landscape desktop wallpaper, wide 16:9, ideally 2560x1440. Create a beautiful hand-painted anime scenery of a quiet seaside hillside town at violet twilight, a winding coastal road, small warm amber house windows, the ocean reflecting a peach and lavender horizon and emerging stars. Cinematic layered depth, delicate painterly background details, dark indigo foreground, luminous but restrained magenta and blue atmosphere, calm expansive sky, elegant composition suitable for a dark minimalist Linux desktop. Landscape is the subject, no people, no text, no logos, no interface, no watermark. Single complete landscape image, not a collage."
+    },
+    {
+      "file": "config/bruma/wallpapers/anime-lago-volcanes.png",
+      "prompt": "Use case: stylized-concept. Asset type: original landscape desktop wallpaper, wide 16:9, ideally 2560x1440. Create a cinematic hand-painted anime landscape inspired by a serene Guatemalan highland lake surrounded by majestic volcanic silhouettes at the transition from sunset to night. A small lakeside village with a few amber lights, subtle foreground wildflowers, soft drifting mist, still water mirroring lavender clouds, deep blue mountains, muted purple and warm peach highlights. Beautiful natural depth, spacious uncluttered composition and refined painted detail, calm atmosphere suited to a graphite and lavender Linux desktop. No people, text, logos, UI, or watermark. Single complete landscape image, not a collage."
+    },
+    {
+      "file": "config/bruma/wallpapers/anime-valle-ferrocarril.png",
+      "prompt": "Use case: stylized-concept. Asset type: original landscape desktop wallpaper, wide 16:9, ideally 2560x1440. Create a refined hand-painted anime scenery of an expansive forested mountain valley at blue hour, a small warmly illuminated local train crossing a slender stone railway bridge, a winding river and distant layered peaks below a vast dusky lavender sky. Deep teal forest and midnight blue shadows, a subtle soft pink glow on clouds, a few stars, restrained amber carriage windows. Painterly cinematic lighting, tranquil elegant composition with generous quiet negative space, landscape detail without visual clutter, coordinated with a dark lavender minimalist desktop. No people, writing, logos, UI, or watermark. Single landscape, not a collage."
+    }
+  ]
+}

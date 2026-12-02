@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Bruma · Espacio en YouTube",
+  "version": "1.0.0",
+  "description": "Espacio pausa o reanuda YouTube sin afectar búsquedas y comentarios.",
+  "content_scripts": [{
+    "matches": ["https://www.youtube.com/*", "https://m.youtube.com/*"],
+    "js": ["youtube-space.user.js"],
+    "run_at": "document_start"
+  }]
+}

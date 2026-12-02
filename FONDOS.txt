@@ -1,0 +1,55 @@
+Fondos Bruma: transición e importación
+=====================================
+
+El motor awww 0.12.1 ofrece grow: el nuevo fondo aparece desde un círculo en el
+centro de cada monitor, se expande durante 0,65 s a 60 FPS y conserva la relación
+de aspecto. No afecta al bloqueo ni requiere reiniciar el motor en cada cambio.
+
+bruma-wallpaper.service supervisa un único motor. Si está awww instalado, usa
+awww-daemon con namespace bruma; si falta, conserva Hyprpaper sin animación.
+ExecStartPost restaura la última elección sin animarla al iniciar sesión.
+La elección sigue guardada en ~/.local/state/bruma/wallpaper.conf, compatible
+con el respaldo Hyprpaper. Las imágenes JXL se normalizan a PNG para awww.
+
+Activación en una terminal de Hyprland:
+  bash setup-wallpaper-transitions.sh
+
+El script comprueba si awww está instalado, usa solo Fedora/updates y el COPR
+lionheartp/Hyprland si ya está habilitado, y deja que DNF muestre y confirme su
+transacción. No instala el resto de paquetes de Bruma ni modifica Plasma/SDDM.
+Luego respalda y actualiza únicamente el motor, el modelo, su unidad y los
+fondos de comunidad. Si falla la activación, restaura los archivos anteriores.
+Cierra y vuelve a abrir la galería después de activarlo.
+
+Importar imágenes al repo
+------------------------
+La carpeta predeterminada es $(xdg-user-dir PICTURES)/Bruma-fondos.
+Solo se revisan archivos directamente dentro de ella; se omiten enlaces y otras
+carpetas. Se comprueba que sean imágenes. Los nombres conservan el nombre de
+origen junto a una parte de su SHA-256,
+no se reemplazan imágenes y se omiten duplicados por contenido.
+
+  python3 sync-wallpapers.py --plan
+  python3 sync-wallpapers.py
+
+Destino: config/bruma/wallpapers/comunidad/.
+La colección predeterminada incluye diez fondos proporcionados en
+Bruma-fondos, además de la colección de fondos originales generados para Bruma.
+Los AVIF (incluso con extensión JPG) se normalizan a PNG en la copia del repo;
+los originales permanecen intactos. La validación usa GTK; si el bus no está
+disponible puede usar ImageMagick solo si ya está instalado.
+No se hace commit ni push automáticamente. Para volver a cargar esas nuevas
+imágenes en la galería instalada, ejecutar setup-wallpaper-transitions.sh;
+no reinstalará el paquete si ya existe. Los originales nunca se borran.
+
+Eliminar desde la galería
+------------------------
+Seleccionar una miniatura y pulsar Eliminar. Tras confirmar, se mueve únicamente
+la copia de la colección a la papelera; puede recuperarse desde Dolphin.
+No se eliminan imágenes del sistema ni archivos fuera de la colección. Si es
+el fondo actual del escritorio o del bloqueo, primero hay que elegir otro.
+Un error de papelera nunca provoca un borrado permanente. Reinstalar los fondos
+incluidos desde el repositorio puede volver a añadir sus copias a la galería.
+
+Pruebas: python3 test_wallpaper_transitions.py; python3 test_wallpapers.py.
+Falta la comprobación visual en la sesión real hasta instalar awww y activar.

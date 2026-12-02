@@ -1,0 +1,16 @@
+[Unit]
+Description=Bruma laptop lid and external display management
+PartOf=graphical-session.target
+After=graphical-session.target
+ConditionEnvironment=XDG_CURRENT_DESKTOP=Hyprland
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/python3 %h/.config/bruma/bin/dock.py
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=12
+Slice=background-graphical.slice
+
+[Install]
+WantedBy=graphical-session.target

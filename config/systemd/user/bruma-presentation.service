@@ -1,10 +1,17 @@
 [Unit]
-Description=Bruma presentation idle inhibitor
+Description=Bruma presentation (sleep, idle and notification inhibition)
 PartOf=graphical-session.target
-After=graphical-session.target
+Requires=swaync.service
+After=graphical-session.target swaync.service
 ConditionEnvironment=XDG_CURRENT_DESKTOP=Hyprland
 
 [Service]
 Type=exec
-ExecStart=/usr/bin/systemd-inhibit --what=idle --who=Bruma --why=Presentacion --mode=block /usr/bin/sleep infinity
+ExecStartPre=/usr/bin/swaync-client --inhibitor-add bruma-presentation --skip-wait
+ExecStartPre=-/usr/bin/swaync-client --hide-all --skip-wait
+ExecStartPre=-/usr/bin/swaync-client --close-panel --skip-wait
+ExecStart=/usr/bin/systemd-inhibit --what=idle:sleep --who=Bruma --why=Presentacion --mode=block /usr/bin/sleep infinity
+ExecStopPost=-/usr/bin/swaync-client --inhibitor-remove bruma-presentation --skip-wait
+TimeoutStartSec=15
+TimeoutStopSec=10
 Slice=background-graphical.slice
